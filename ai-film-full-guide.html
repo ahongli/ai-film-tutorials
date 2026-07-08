@@ -1,0 +1,1292 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI影视全维度梳理（2026评估版） — 鸿利AI成像</title>
+<style>
+*, *::before, *::after { margin:0; padding:0; box-sizing: border-box; }
+:root {
+  /* Hero — 棕色宇宙高动态 */
+  --hero-bg: #0a0604;
+  --hero-amber: #c8943e;
+  --hero-amber-bright: #e8b755;
+  --hero-gold: #f0c060;
+  --hero-brown: #4a2810;
+  --hero-brown-deep: #2a1408;
+  --hero-blue: #1a3a5c;
+  --hero-cyan: #2dd4bf;
+  --hero-text: #f5ede0;
+  --hero-text-dim: rgba(245,237,224,0.5);
+  /* Content — Apple 清爽 */
+  --apple-bg: #fbfbfd;
+  --apple-card: #ffffff;
+  --apple-text: #1d1d1f;
+  --apple-text-2: #86868b;
+  --apple-text-3: #aeaeb2;
+  --apple-accent: #0071e3;
+  --apple-border: #d2d2d7;
+  --apple-border-light: #f0f0f2;
+  --apple-section-bg: #f5f5f7;
+  --radius: 18px; --radius-sm: 12px;
+  --max-width: 980px; --nav-height: 48px;
+}
+html { scroll-behavior: smooth; -webkit-font-smoothing: antialiased; }
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Helvetica Neue", "PingFang SC", "Noto Sans SC", sans-serif;
+  background: var(--apple-bg); color: var(--apple-text); line-height: 1.6; font-size: 17px; letter-spacing: -0.01em;
+  overflow-x: hidden;
+}
+
+/* ===== Hero Animations ===== */
+@keyframes fadeInUp { from { opacity:0; transform: translateY(40px); } to { opacity:1; transform: translateY(0); } }
+@keyframes fadeInScale { from { opacity:0; transform: scale(0.85); } to { opacity:1; transform: scale(1); } }
+@keyframes cursorBlink { 0%,100% { opacity:1; } 50% { opacity:0; } }
+@keyframes rotateBeam { from { transform: translate(-50%,-50%) rotate(0deg); } to { transform: translate(-50%,-50%) rotate(360deg); } }
+@keyframes orbPulse1 {
+  0%,100% { transform: translate(0,0) scale(1); opacity:0.55; }
+  50% { transform: translate(40px,-30px) scale(1.15); opacity:0.75; }
+}
+@keyframes orbPulse2 {
+  0%,100% { transform: translate(0,0) scale(1); opacity:0.45; }
+  50% { transform: translate(-50px,40px) scale(1.2); opacity:0.65; }
+}
+@keyframes orbPulse3 {
+  0%,100% { transform: translate(0,0) scale(1); opacity:0.3; }
+  50% { transform: translate(30px,-40px) scale(1.1); opacity:0.5; }
+}
+@keyframes strobeWarm {
+  0%, 86%, 100% { opacity: 0; }
+  88% { opacity: 0.5; } 89% { opacity: 0.08; }
+  90% { opacity: 0.45; } 91% { opacity: 0; }
+  93% { opacity: 0; }
+}
+@keyframes strobeCool {
+  0%, 43%, 100% { opacity: 0; }
+  45% { opacity: 0.35; } 46% { opacity: 0.05; }
+  47% { opacity: 0.3; } 48% { opacity: 0; }
+}
+@keyframes starFloat {
+  0%,100% { transform: translateY(0); opacity: 0.6; }
+  50% { transform: translateY(-12px); opacity: 1; }
+}
+@keyframes gridBreath { 0%,100% { opacity: 0.02; } 50% { opacity: 0.06; } }
+@keyframes titleGlow {
+  0% { text-shadow: 0 0 0 transparent; }
+  50% { text-shadow: 0 0 40px rgba(232,183,85,0.3), 0 0 80px rgba(200,148,62,0.1); }
+  100% { text-shadow: 0 0 20px rgba(232,183,85,0.15); }
+}
+@keyframes scanlineHero { 0% { top: -10%; } 100% { top: 110%; } }
+@keyframes titleLetterIn {
+  0% { opacity:0; transform: translateY(80px) scale(1.8); filter: blur(24px); }
+  50% { opacity:1; filter: blur(0); }
+  100% { opacity:1; transform: translateY(0) scale(1); filter: blur(0); }
+}
+@keyframes subConceptIn {
+  0% { opacity:0; transform: translateY(20px) scale(0.9); filter: blur(8px); }
+  100% { opacity:1; transform: translateY(0) scale(1); filter: blur(0); }
+}
+@keyframes meterShimmer {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(200%); }
+}
+@keyframes meterGlow {
+  0%,100% { filter: brightness(1); }
+  50% { filter: brightness(1.35); }
+}
+
+/* Scroll reveal */
+.reveal { opacity:0; transform: translateY(32px); transition: opacity 0.8s cubic-bezier(0.16,1,0.3,1), transform 0.8s cubic-bezier(0.16,1,0.3,1); }
+.reveal.visible { opacity:1; transform: translateY(0); }
+.reveal-delay-1 { transition-delay: 0.1s; } .reveal-delay-2 { transition-delay: 0.2s; }
+.reveal-delay-3 { transition-delay: 0.3s; } .reveal-delay-4 { transition-delay: 0.4s; }
+
+/* ===== Navigation ===== */
+nav {
+  position: fixed; top:0; left:0; right:0; z-index: 1000; height: var(--nav-height);
+  background: rgba(10,6,4,0.7); backdrop-filter: saturate(180%) blur(20px);
+  -webkit-backdrop-filter: saturate(180%) blur(20px);
+  border-bottom: 1px solid rgba(255,255,255,0.06);
+  display: flex; align-items: center; justify-content: center; padding: 0 22px;
+  transition: background 0.4s, border-color 0.4s;
+}
+nav.light {
+  background: rgba(255,255,255,0.82);
+  border-bottom: 1px solid var(--apple-border);
+}
+nav ul { display:flex; gap:0; list-style:none; max-width:980px; width:100%; justify-content:space-between; align-items:stretch; height:100%; }
+nav li { display:flex; align-items:center; justify-content:center; height:100%; }
+nav a {
+  color: rgba(245,237,224,0.55); text-decoration:none; font-size:12px; font-weight:400;
+  transition: color 0.25s, font-size 0.25s, font-weight 0.25s; white-space:nowrap;
+  display: inline-flex; align-items:center; justify-content:center;
+  line-height:1; height:100%; padding:16px 4px 0;
+}
+nav.light a { color: var(--apple-text-2); }
+nav a:hover { color: var(--hero-text); }
+nav.light a:hover { color: var(--apple-text); }
+nav a.nav-active { color: var(--hero-amber-bright); font-weight:600; font-size:14px; }
+nav.light a.nav-active { color: var(--apple-accent); }
+nav .brand a { font-weight:600; font-size:14px; color: var(--hero-text); }
+nav .brand a span { color: var(--hero-amber-bright); }
+nav.light .brand a { color: var(--apple-text); }
+nav.light .brand a span { color: var(--apple-accent); }
+nav .brand a.nav-active { color: var(--hero-text); }
+nav .brand a.nav-active span { color: var(--hero-amber-bright); }
+
+/* ===== Hero ===== */
+.hero {
+  position: relative; min-height:100vh; display:flex; align-items:center; justify-content:center;
+  background: var(--hero-bg); overflow:hidden; text-align:center; padding: 120px 22px 100px;
+}
+/* Rotating beam */
+.hero-beam {
+  position: absolute; top:50%; left:50%; width:200vw; height:200vw; z-index:0;
+  background: conic-gradient(from 0deg, transparent 0deg, rgba(200,148,62,0.06) 20deg, transparent 50deg, transparent 140deg, rgba(26,58,92,0.05) 165deg, transparent 200deg, transparent 300deg, rgba(200,148,62,0.04) 325deg, transparent 360deg);
+  animation: rotateBeam 40s linear infinite; pointer-events:none;
+}
+/* Pulsing orbs */
+.hero-orb { position:absolute; border-radius:50%; filter:blur(70px); will-change:transform; pointer-events:none; z-index:0; }
+.hero-orb.o1 { width:55vw; height:55vw; background: radial-gradient(circle, rgba(200,148,62,0.6) 0%, transparent 65%); top:-15%; left:-15%; animation: orbPulse1 16s ease-in-out infinite; }
+.hero-orb.o2 { width:48vw; height:48vw; background: radial-gradient(circle, rgba(74,40,16,0.8) 0%, transparent 65%); bottom:-20%; right:-15%; animation: orbPulse2 20s ease-in-out infinite; }
+.hero-orb.o3 { width:35vw; height:35vw; background: radial-gradient(circle, rgba(26,58,92,0.5) 0%, transparent 65%); top:35%; left:45%; animation: orbPulse3 14s ease-in-out infinite; }
+/* Grid */
+.hero-grid {
+  position:absolute; inset:0; z-index:1; pointer-events:none;
+  background-image: linear-gradient(rgba(200,148,62,0.025) 1px, transparent 1px), linear-gradient(90deg, rgba(200,148,62,0.025) 1px, transparent 1px);
+  background-size: 80px 80px; animation: gridBreath 8s ease-in-out infinite;
+}
+/* Scanline */
+.hero-scan {
+  position:absolute; left:0; width:100%; height:2px; z-index:2; pointer-events:none;
+  background: linear-gradient(90deg, transparent, rgba(232,183,85,0.12), transparent);
+  animation: scanlineHero 10s linear infinite;
+}
+/* Stars */
+.hero-stars { position:absolute; inset:0; z-index:1; pointer-events:none; }
+.hero-star { position:absolute; width:2px; height:2px; border-radius:50%; background: var(--hero-amber-bright); animation: starFloat 5s ease-in-out infinite; }
+/* Strobe overlays */
+.hero-strobe-warm { position:absolute; inset:0; z-index:4; pointer-events:none; background: radial-gradient(ellipse at 40% 50%, rgba(232,183,85,0.25), transparent 60%); animation: strobeWarm 7s ease-in-out infinite; mix-blend-mode: screen; }
+.hero-strobe-cool { position:absolute; inset:0; z-index:4; pointer-events:none; background: radial-gradient(ellipse at 60% 50%, rgba(45,212,191,0.15), transparent 60%); animation: strobeCool 7s ease-in-out infinite; mix-blend-mode: screen; }
+/* Vignette */
+.hero-vignette { position:absolute; inset:0; z-index:3; pointer-events:none; background: radial-gradient(ellipse at center, transparent 40%, rgba(10,6,4,0.7) 100%); }
+
+/* Hero content */
+.hero-content { position:relative; z-index:10; max-width:1100px; width:100%; }
+.hero-tag {
+  display:inline-block; font-size: clamp(15px, 1.8vw, 22px); font-weight:500; color:var(--hero-amber-bright);
+  background: rgba(200,148,62,0.1); border:1px solid rgba(200,148,62,0.25);
+  padding:10px 28px; border-radius:980px; margin-bottom:40px; letter-spacing:0.08em;
+  opacity:0; animation: fadeInUp 1s 0.3s cubic-bezier(0.16,1,0.3,1) forwards;
+}
+.hero h1 {
+  font-size: clamp(60px, 13vw, 180px); font-weight:900; letter-spacing:-0.05em; line-height:1.0;
+  margin-bottom:40px;
+}
+.hero h1 .glow-letter {
+  display:inline-block; opacity:0;
+  background: linear-gradient(135deg, #f5ede0 0%, #e8b755 25%, #f0c060 45%, #c8943e 65%, #f5ede0 100%);
+  background-size: 200% auto;
+  -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
+  animation: titleLetterIn 0.9s cubic-bezier(0.16,1,0.3,1) forwards;
+  will-change: transform, opacity, filter;
+}
+.hero-sub-wrap { min-height:100px; display:flex; align-items:center; justify-content:center; margin-bottom:48px; }
+.hero-sub { font-size: clamp(22px, 3.2vw, 38px); font-weight:400; color:var(--hero-text-dim); max-width:900px; line-height:1.5; }
+.hero-sub .concept {
+  display:inline-block; opacity:0; transform: translateY(20px) scale(0.9);
+  filter: blur(8px);
+  transition: opacity 0.7s cubic-bezier(0.16,1,0.3,1), transform 0.7s cubic-bezier(0.16,1,0.3,1), filter 0.7s cubic-bezier(0.16,1,0.3,1);
+  margin:0 8px;
+}
+.hero-sub .concept.show { opacity:1; transform:translateY(0) scale(1); filter:blur(0); color:var(--hero-text); }
+.hero-sub .concept.show.amber { color:var(--hero-amber-bright); font-weight:500; }
+.hero-sub .cursor { display:inline-block; width:3px; height:1.1em; background:var(--hero-amber-bright); margin-left:4px; vertical-align:text-bottom; animation: cursorBlink 0.8s step-end infinite; opacity:0; box-shadow: 0 0 8px rgba(232,183,85,0.6); }
+.hero-sub .cursor.show { opacity:1; }
+.hero-brand {
+  font-size: clamp(18px, 2.2vw, 28px); color:var(--hero-text-dim);
+  display:flex; align-items:center; justify-content:center; gap:12px;
+  opacity:0; animation: fadeInUp 1s 2s cubic-bezier(0.16,1,0.3,1) forwards;
+}
+.hero-brand strong { color:var(--hero-text); font-weight:600; }
+.hero-brand span { color:var(--hero-amber-bright); }
+
+/* Hero → Content transition */
+.hero-fade-bottom { position:absolute; bottom:0; left:0; right:0; height:120px; z-index:5; background: linear-gradient(to bottom, transparent, var(--apple-bg)); pointer-events:none; }
+
+/* ===== Content Sections (Apple clean) ===== */
+section { padding:100px 22px; max-width:var(--max-width); margin:0 auto; }
+.section-title {
+  font-size:48px; font-weight:700; letter-spacing:-0.02em;
+  margin-bottom:20px; line-height:1.12; color:var(--apple-text);
+}
+.section-subtitle {
+  font-size:21px; color:var(--apple-text-2); font-weight:400;
+  margin-bottom:52px; max-width:680px;
+}
+h3 { font-size:32px; font-weight:600; letter-spacing:-0.015em; margin-top:60px; margin-bottom:22px; color:var(--apple-text); }
+h3:first-child { margin-top:0; }
+h4 { font-size:22px; font-weight:600; margin-top:40px; margin-bottom:16px; color:var(--apple-text); }
+p { margin-bottom:16px; color:var(--apple-text); }
+ul, ol { margin-bottom:20px; padding-left:24px; }
+li { margin-bottom:8px; color:var(--apple-text-2); line-height:1.65; }
+strong { font-weight:600; color:var(--apple-text); }
+blockquote {
+  border-left:4px solid var(--apple-accent); padding:18px 26px; margin:24px 0;
+  background: var(--apple-section-bg); border-radius:0 var(--radius-sm) var(--radius-sm) 0;
+  font-size:16px; color:var(--apple-text);
+}
+blockquote p { margin-bottom:4px; color:var(--apple-text); }
+
+/* ===== Tables ===== */
+.table-wrap { overflow-x:auto; margin:28px 0; border-radius:var(--radius); border:1px solid var(--apple-border); }
+table { width:100%; border-collapse:collapse; font-size:15px; background:var(--apple-card); }
+thead { background:var(--apple-section-bg); }
+th {
+  padding:14px 18px; text-align:left; font-weight:600; font-size:13px;
+  color:var(--apple-text-2); letter-spacing:0.02em;
+  border-bottom:1px solid var(--apple-border);
+}
+td { padding:14px 18px; border-bottom:1px solid var(--apple-border-light); vertical-align:top; font-size:14px; color:var(--apple-text); }
+tr:last-child td { border-bottom:none; }
+tr:hover { background:var(--apple-section-bg); }
+
+/* ===== Premium Level Indicator (replaces 高/中/低) ===== */
+.signal {
+  display: inline-block; width: 76px; height: 8px; vertical-align: middle;
+  background: linear-gradient(90deg, rgba(0,0,0,0.03), rgba(0,0,0,0.08));
+  border-radius: 100px; position: relative; overflow: hidden;
+}
+.signal span { display: none; }
+.signal::before {
+  content: ''; position: absolute; left: 0; top: 0; height: 100%;
+  border-radius: 100px; animation: meterGlow 3s ease-in-out infinite;
+}
+.signal::after {
+  content: ''; position: absolute; top: 0; left: 0; height: 100%; width: 40%;
+  border-radius: 100px; opacity: 0; background: linear-gradient(90deg, transparent, rgba(255,255,255,0.5), transparent);
+  animation: meterShimmer 2.5s ease-in-out infinite;
+}
+.signal[data-level="critical"]::before { width: 100%; background: linear-gradient(90deg, #ff6b5b, #ff3b30); box-shadow: 0 0 10px rgba(255,59,48,0.5); }
+.signal[data-level="high"]::before { width: 80%; background: linear-gradient(90deg, #ffb340, #ff9500); box-shadow: 0 0 10px rgba(255,149,0,0.4); }
+.signal[data-level="mid"]::before { width: 60%; background: linear-gradient(90deg, #ffd940, #ffcc00); box-shadow: 0 0 10px rgba(255,204,0,0.4); }
+.signal[data-level="low"]::before { width: 40%; background: linear-gradient(90deg, #5dd876, #34c759); box-shadow: 0 0 10px rgba(52,199,89,0.4); }
+.signal[data-level="minimal"]::before { width: 20%; background: linear-gradient(90deg, #5dd876, #34c759); }
+.signal[data-level="critical"]::after,
+.signal[data-level="high"]::after,
+.signal[data-level="mid"]::after,
+.signal[data-level="low"]::after { opacity: 1; }
+.signal-label {
+  display: inline-block; font-size: 12px; font-weight: 600; margin-left: 10px; vertical-align: middle;
+  padding: 3px 12px; border-radius: 100px; letter-spacing: 0.02em;
+}
+.signal-label.critical { color: #ff3b30; background: rgba(255,59,48,0.08); }
+.signal-label.high { color: #cc7000; background: rgba(255,149,0,0.08); }
+.signal-label.mid { color: #9a7400; background: rgba(255,204,0,0.1); }
+.signal-label.low { color: #1a9e44; background: rgba(52,199,89,0.08); }
+.signal-label.minimal { color: #1a9e44; background: rgba(52,199,89,0.08); }
+
+/* ===== Tool Cards ===== */
+.tool-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(300px,1fr)); gap:20px; margin:32px 0; }
+.tool-card {
+  background:var(--apple-card); border-radius:var(--radius); padding:32px;
+  border:1px solid var(--apple-border-light); transition: transform 0.3s, box-shadow 0.3s;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+}
+.tool-card:hover { transform:translateY(-4px); box-shadow:0 12px 40px rgba(0,0,0,0.08); }
+.tool-card .tool-badge { font-size:12px; font-weight:600; color:var(--apple-accent); letter-spacing:0.04em; margin-bottom:10px; }
+.tool-card h4 { margin-top:0; margin-bottom:12px; font-size:20px; color:var(--apple-text); }
+.tool-card .tool-price { font-size:32px; font-weight:700; color:var(--apple-text); margin-bottom:4px; }
+.tool-card .tool-price-unit { font-size:14px; font-weight:400; color:var(--apple-text-2); }
+.tool-card .tool-desc { font-size:15px; color:var(--apple-text-2); margin-bottom:16px; }
+.tool-card ul { padding-left:18px; font-size:14px; }
+.tool-card li { margin-bottom:6px; color:var(--apple-text-2); }
+
+/* ===== Feature Boxes ===== */
+.feature-row { display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:24px; margin:32px 0; }
+.feature-box {
+  background:var(--apple-card); border-radius:var(--radius); padding:28px;
+  border:1px solid var(--apple-border-light); transition: transform 0.3s, box-shadow 0.3s;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+}
+.feature-box:hover { transform:translateY(-2px); box-shadow:0 8px 30px rgba(0,0,0,0.06); }
+.feature-box .icon { width:44px; height:44px; border-radius:12px; display:flex; align-items:center; justify-content:center; font-size:22px; margin-bottom:16px; }
+.feature-box h4 { margin-top:0; font-size:18px; color:var(--apple-text); }
+.feature-box p { font-size:15px; color:var(--apple-text-2); margin-bottom:0; }
+
+/* ===== Platform Cards ===== */
+.platform-card {
+  background:var(--apple-card); border-radius:var(--radius); padding:28px 32px;
+  border:1px solid var(--apple-border-light); margin-bottom:16px; transition: box-shadow 0.2s;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+}
+.platform-card:hover { box-shadow:0 4px 20px rgba(0,0,0,0.06); }
+.platform-card h4 { margin-top:0; display:flex; align-items:center; justify-content:space-between; color:var(--apple-text); }
+.platform-card .rating { font-size:14px; color:var(--apple-text-2); }
+.platform-card dl { display:grid; grid-template-columns:100px 1fr; gap:8px 16px; font-size:15px; margin-top:12px; }
+.platform-card dt { color:var(--apple-text-2); font-weight:500; }
+.platform-card dd { color:var(--apple-text); }
+
+/* ===== Process Flow ===== */
+.process-flow { display:flex; flex-wrap:wrap; align-items:center; gap:4px; margin:32px 0; }
+.process-step {
+  background:var(--apple-card); border:1px solid var(--apple-border);
+  border-radius:var(--radius-sm); padding:12px 20px;
+  font-size:14px; font-weight:500; white-space:nowrap; color:var(--apple-text);
+  box-shadow: 0 1px 2px rgba(0,0,0,0.03);
+}
+.process-arrow { color:var(--apple-text-3); font-size:18px; }
+
+/* ===== Stage Cards ===== */
+.stage-card {
+  background:var(--apple-card); border-radius:var(--radius);
+  border:1px solid var(--apple-border-light); margin-bottom:32px; overflow:hidden;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+}
+.stage-header { background:var(--apple-section-bg); padding:24px 32px; border-bottom:1px solid var(--apple-border-light); }
+.stage-header h4 { margin:0; font-size:22px; }
+.stage-header .stage-subtitle { font-size:14px; color:var(--apple-text-2); margin-top:4px; }
+.stage-body { padding:28px 32px; }
+.stage-body h5 { font-size:16px; font-weight:600; margin-top:20px; margin-bottom:10px; color:var(--apple-accent); }
+.stage-body h5:first-child { margin-top:0; }
+.stage-table { width:100%; border-collapse:collapse; font-size:14px; margin:12px 0; border-radius:var(--radius-sm); overflow:hidden; border:1px solid var(--apple-border-light); }
+.stage-table th { padding:10px 14px; text-align:left; font-weight:600; font-size:12px; color:var(--apple-text-2); background:var(--apple-section-bg); border-bottom:1px solid var(--apple-border-light); }
+.stage-table td { padding:10px 14px; border-bottom:1px solid var(--apple-border-light); vertical-align:top; color:var(--apple-text); }
+
+/* ===== Compliance Cards (Apple clean) ===== */
+.compliance-card {
+  background:var(--apple-card); border-radius:var(--radius);
+  border:1px solid var(--apple-border-light); margin-bottom:20px; overflow:hidden;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+}
+.compliance-header { padding:22px 28px; border-bottom:1px solid var(--apple-border-light); display:flex; align-items:center; gap:16px; }
+.compliance-header .comp-num {
+  width:38px; height:38px; border-radius:50%;
+  background: var(--apple-section-bg); color: var(--apple-accent);
+  display:flex; align-items:center; justify-content:center;
+  font-weight:700; font-size:16px; flex-shrink:0;
+}
+.compliance-header h4 { margin:0; font-size:18px; color:var(--apple-text); }
+.compliance-header .comp-meter { margin-left:auto; display:flex; align-items:center; gap:8px; }
+.compliance-body { padding:22px 28px; font-size:15px; }
+.compliance-body p { font-size:15px; margin-bottom:10px; color:var(--apple-text); }
+.compliance-body .comp-label {
+  font-size:13px; font-weight:600; color:var(--apple-text-2);
+  letter-spacing:0.03em; margin-top:16px; margin-bottom:6px;
+}
+.compliance-body .comp-label:first-child { margin-top:0; }
+
+/* ===== Highlight Banner ===== */
+.highlight-banner {
+  background: linear-gradient(135deg, rgba(0,113,227,0.06) 0%, rgba(0,113,227,0.02) 100%);
+  border:1px solid rgba(0,113,227,0.12);
+  border-radius:var(--radius); padding:36px 40px; margin:32px 0;
+}
+.highlight-banner h3 { color:var(--apple-text); margin-top:0; }
+.highlight-banner p { color:var(--apple-text-2); }
+.highlight-banner strong { color:var(--apple-text); }
+
+/* ===== Phase Timeline ===== */
+.phase-timeline { margin:32px 0; }
+.phase-item { display:flex; gap:24px; margin-bottom:32px; }
+.phase-marker {
+  flex-shrink:0; width:48px; height:48px; border-radius:50%;
+  background:var(--apple-accent); color:#fff;
+  display:flex; align-items:center; justify-content:center;
+  font-weight:700; font-size:18px;
+}
+.phase-content { flex:1; }
+.phase-content h4 { margin-top:0; margin-bottom:8px; font-size:20px; }
+
+.divider { height:1px; background:var(--apple-border-light); margin:60px 0; border:none; }
+
+/* ===== Footer ===== */
+footer {
+  text-align:center; padding:60px 22px; background:var(--apple-section-bg);
+  border-top:1px solid var(--apple-border); font-size:14px; color:var(--apple-text-2);
+}
+.footer-brand { font-size:20px; font-weight:600; color:var(--apple-text); margin-bottom:16px; }
+.footer-brand span { color:var(--apple-accent); }
+footer p { margin-bottom:8px; color:var(--apple-text-2); }
+.copyright { margin-top:24px; font-size:13px; color:var(--apple-text-3); }
+
+/* ===== Responsive ===== */
+@media (max-width:768px) {
+  .hero h1 { font-size: clamp(44px, 14vw, 72px); }
+  .hero-sub { font-size: clamp(18px, 4vw, 24px); }
+  .hero-tag { font-size: 14px; }
+  .hero-brand { font-size: 16px; }
+  .section-title { font-size:32px; }
+  section { padding:70px 18px; }
+  nav ul { overflow-x:auto; gap:16px; justify-content:flex-start; }
+  nav a { font-size:11px; }
+  .tool-grid { grid-template-columns:1fr; }
+  .platform-card dl { grid-template-columns:1fr; }
+  .process-flow { flex-direction:column; align-items:flex-start; }
+  .process-arrow { transform:rotate(90deg); }
+  .phase-item { flex-direction:column; gap:12px; }
+  .stage-table { font-size:13px; }
+  .compliance-header { flex-direction:column; align-items:flex-start; gap:8px; }
+  .compliance-header .comp-meter { margin-left:0; }
+}
+</style>
+</head>
+<body>
+
+<!-- ===== Navigation ===== -->
+<nav id="mainNav">
+  <ul>
+    <li class="brand"><a href="#top">鸿利<span>AI成像</span></a></li>
+    <li><a href="#tools">制作工具</a></li>
+    <li><a href="#platforms">分发平台</a></li>
+    <li><a href="#integrator">模型整合</a></li>
+    <li><a href="#business">商业模式</a></li>
+    <li><a href="#ranking">行业排名</a></li>
+    <li><a href="#analysis">量化分析</a></li>
+    <li><a href="#strategy">进入策略</a></li>
+    <li><a href="#risk">合规与风控</a></li>
+  </ul>
+</nav>
+
+<!-- ===== Hero ===== -->
+<div class="hero" id="top">
+  <div class="hero-beam"></div>
+  <div class="hero-orb o1"></div>
+  <div class="hero-orb o2"></div>
+  <div class="hero-orb o3"></div>
+  <div class="hero-grid"></div>
+  <div class="hero-scan"></div>
+  <div class="hero-stars" id="heroStars"></div>
+  <div class="hero-strobe-warm"></div>
+  <div class="hero-strobe-cool"></div>
+  <div class="hero-vignette"></div>
+  <div class="hero-fade-bottom"></div>
+
+  <div class="hero-content">
+    <div class="hero-tag">2026年7月 · 评估</div>
+    <h1 id="heroTitle"></h1>
+    <div class="hero-sub-wrap">
+      <div class="hero-sub" id="heroSub"></div>
+    </div>
+    <div class="hero-brand">
+      出品方 <strong>鸿利<span>AI成像</span></strong> · Hongli AI Imaging
+    </div>
+  </div>
+</div>
+
+<!-- ===== Section 1: Tools ===== -->
+<section id="tools">
+  <h2 class="section-title reveal">AI影视制作工具全集</h2>
+  <p class="section-subtitle reveal reveal-delay-1">覆盖国内5款与海外4款主流工具，从收费档位、成片效果到连贯性方案的全维度对比。</p>
+
+  <h3 class="reveal">国内主流AI影视制作工具</h3>
+  <div class="tool-grid">
+    <div class="tool-card reveal">
+      <div class="tool-badge">长篇连载量产标杆</div>
+      <h4>Catimind Ani · 神经猫AI</h4>
+      <div class="tool-price">¥26-42<span class="tool-price-unit">/集</span></div>
+      <div class="tool-desc">IP-Adapter + LoRA双绑定，50集以上跨集面部误差 &lt; 3%</div>
+      <ul><li>个人月卡 198元 / 工作室年费 1,980元</li><li>1080P/30帧真人仿真，口型匹配 95%+</li><li>单人单日稳定产出 8-12集</li><li>百集连载最优工具</li></ul>
+    </div>
+    <div class="tool-card reveal reveal-delay-1">
+      <div class="tool-badge">人物动作微表情顶尖</div>
+      <h4>可灵AI Kling 3.0</h4>
+      <div class="tool-price">¥31-53<span class="tool-price-unit">/集</span></div>
+      <div class="tool-desc">人体动作流畅、微表情自然，真人AI短剧质感突出</div>
+      <ul><li>黄金 66元/月 · 铂金 1,596元/年 · 钻石 3,996元/年</li><li>1080P长镜头，单段最长2分钟</li><li>高级会员角色锁帧功能</li><li>适配20集以内中短精品剧集</li></ul>
+    </div>
+    <div class="tool-card reveal reveal-delay-2">
+      <div class="tool-badge">字节Seedance 2.0官方</div>
+      <h4>即梦AI</h4>
+      <div class="tool-price">¥38-60<span class="tool-price-unit">/集</span></div>
+      <div class="tool-desc">直连抖音/红果，4K导出，音画同步误差 ≤ 50ms</div>
+      <ul><li>基础 69元/月 · 标准 199元/月 · 高级 499元/月</li><li>中文语义理解精准</li><li>对接抖音API直接推送后台</li><li>主打国内精品短剧</li></ul>
+    </div>
+    <div class="tool-card reveal">
+      <div class="tool-badge">极致低成本走量</div>
+      <h4>绘梦工坊AI</h4>
+      <div class="tool-price">¥18<span class="tool-price-unit">/集 · 行业最低</span></div>
+      <div class="tool-desc">按秒0.1元，年费698元享85折，单人日产3-5集</div>
+      <ul><li>量产720P漫剧，3小时/集</li><li>精品模式1080P，口型匹配 95%</li><li>网文一键拆百集分镜</li><li>全自动配音字幕拼接</li></ul>
+    </div>
+    <div class="tool-card reveal reveal-delay-1">
+      <div class="tool-badge">多模型聚合管控</div>
+      <h4>有戏AI</h4>
+      <div class="tool-price">¥24-30<span class="tool-price-unit">/集</span></div>
+      <div class="tool-desc">自由切换Seedance、Kling、Vidu，返工损耗降低70%</div>
+      <ul><li>月 69元 / 年 698元含8,000算力</li><li>全模型85折</li><li>统一资产池，多模型共用参数</li><li>适合工作室协同量产</li></ul>
+    </div>
+  </div>
+
+  <h4 class="reveal">国内工具成本横向对比</h4>
+  <div class="table-wrap reveal"><table>
+    <thead><tr><th>工具</th><th>最低单集成本</th><th>最高画质</th><th>连贯性</th><th>批量产能</th><th>最佳场景</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Catimind Ani</strong></td><td>26元</td><td>1080P</td><td><span class="signal" data-level="critical"><span></span><span></span><span></span><span></span><span></span></span></td><td>8-12集/日</td><td>长篇连载量产</td></tr>
+      <tr><td><strong>可灵AI 3.0</strong></td><td>31元</td><td>1080P</td><td><span class="signal" data-level="high"><span></span><span></span><span></span><span></span><span></span></span></td><td>中短篇</td><td>真人精品短剧</td></tr>
+      <tr><td><strong>即梦AI</strong></td><td>38元</td><td>4K</td><td><span class="signal" data-level="high"><span></span><span></span><span></span><span></span><span></span></span></td><td>中等</td><td>抖音生态精品</td></tr>
+      <tr><td><strong>绘梦工坊</strong></td><td>18元</td><td>1080P</td><td><span class="signal" data-level="mid"><span></span><span></span><span></span><span></span><span></span></span></td><td>3-5集/日</td><td>极致低成本走量</td></tr>
+      <tr><td><strong>有戏AI</strong></td><td>24元</td><td>1080P</td><td><span class="signal" data-level="high"><span></span><span></span><span></span><span></span><span></span></span></td><td>中高</td><td>多模型协同量产</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3 class="reveal">海外主流AI影视制作工具</h3>
+  <div class="tool-grid">
+    <div class="tool-card reveal">
+      <div class="tool-badge">好莱坞主流商用级</div>
+      <h4>Runway ML</h4>
+      <div class="tool-price">$35-55<span class="tool-price-unit">/集</span></div>
+      <div class="tool-desc">1080P-4K影视级画质，镜头运镜贴合欧美剧集审美</div>
+      <ul><li>标准 $28/月 · 专业 $128/月</li><li>原生适配英文口型、欧美场景</li><li>适配ReelShort、Amazon Prime</li><li>适合欧美精品付费短剧</li></ul>
+    </div>
+    <div class="tool-card reveal reveal-delay-1">
+      <div class="tool-badge">OpenAI官方 · 电影级质感</div>
+      <h4>Sora</h4>
+      <div class="tool-price">$50-80<span class="tool-price-unit">/集</span></div>
+      <div class="tool-desc">物理模拟优秀，复杂场景理解能力顶级</div>
+      <ul><li>Plus $20/月 · Pro $200/月</li><li>单次生成最长60秒</li><li>剧情连贯性Sora &gt; Runway</li><li>适合高概念、高叙事短片</li></ul>
+    </div>
+    <div class="tool-card reveal reveal-delay-2">
+      <div class="tool-badge">海外本土化短剧首选</div>
+      <h4>StoReel</h4>
+      <div class="tool-price">$20-35<span class="tool-price-unit">/集</span></div>
+      <div class="tool-desc">内置欧美本土剧本结构模板，一键适配配音/字幕</div>
+      <ul><li>月费 $49 · 年费 $490</li><li>内置100+欧美短剧剧本模板</li><li>支持一键导出多语言SRT</li><li>ReelShort认证制作工具</li></ul>
+    </div>
+    <div class="tool-card reveal">
+      <div class="tool-badge">电影级调色 · 科幻史诗</div>
+      <h4>CINEPIX</h4>
+      <div class="tool-price">$60-90<span class="tool-price-unit">/集</span></div>
+      <div class="tool-desc">支持10分钟超长镜头，电影级调色预设，适配院线流媒体</div>
+      <ul><li>按积分 $0.8/积分 · 月赠60积分</li><li>10分钟超长连贯镜头</li><li>200+电影级调色预设</li><li>适合高预算科幻/史诗短剧</li></ul>
+    </div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- ===== Section 2: Platforms ===== -->
+<section id="platforms">
+  <h2 class="section-title reveal">短剧分发平台全集</h2>
+  <p class="section-subtitle reveal reveal-delay-1">覆盖国内5个与海外3个主流平台，从变现模式、用户规模到前景评级的全维度对比。</p>
+
+  <h3 class="reveal">国内主流分发平台</h3>
+
+  <div class="platform-card reveal">
+    <h4>红果短剧 <span class="rating">★★★☆☆ 体量最大 · 2025年DAU破亿</span></h4>
+    <dl>
+      <dt>变现模式</dt><dd>IAA（广告变现）免费观看 + 少量付费解锁</dd>
+      <dt>用户规模</dt><dd>2025年DAU 1.2亿，月活2.5亿，免费短剧赛道第一</dd>
+      <dt>分成比例</dt><dd>广告分账，制作方约分得广告收入的30-50%</dd>
+      <dt>内容要求</dt><dd>竖屏1-3分钟/集，总20-100集，节奏快反转多</dd>
+      <dt>适合类型</dt><dd>爽文改编、战神/逆袭/甜宠，低成本量产</dd>
+    </dl>
+  </div>
+
+  <div class="platform-card reveal">
+    <h4>抖音小程序 <span class="rating">★★★★☆ 付费转化强 · 充值分成</span></h4>
+    <dl>
+      <dt>变现模式</dt><dd>IAP（应用内付费），前5集免费，后续按集/包付费</dd>
+      <dt>用户规模</dt><dd>抖音日活7亿+，短剧小程序月活超2亿</dd>
+      <dt>分成比例</dt><dd>平台抽成约30-50%，制作方获得50-70%</dd>
+      <dt>内容要求</dt><dd>精品向，主演辨识度高，剧情连贯</dd>
+      <dt>适合类型</dt><dd>精品甜宠、悬疑、都市情感，中等预算</dd>
+    </dl>
+  </div>
+
+  <div class="platform-card reveal">
+    <h4>快手短剧 <span class="rating">★★★☆☆ 下沉市场强 · 分账稳定</span></h4>
+    <dl>
+      <dt>变现模式</dt><dd>分账（根据播放量/互动量）+ 部分付费</dd>
+      <dt>用户规模</dt><dd>快手日活4亿+，短剧频道月活1.5亿</dd>
+      <dt>分成比例</dt><dd>有效播放分账，千次播放约8-20元</dd>
+      <dt>内容要求</dt><dd>竖屏，接地气，北方/下沉市场偏好</dd>
+      <dt>适合类型</dt><dd>乡村逆袭、家庭伦理、接地气爽剧</dd>
+    </dl>
+  </div>
+
+  <div class="platform-card reveal">
+    <h4>微信视频号 <span class="rating">★★★☆☆ 社交裂变 · 中老年市场</span></h4>
+    <dl>
+      <dt>变现模式</dt><dd>付费解锁 + 直播带货联动</dd>
+      <dt>用户规模</dt><dd>视频号日活5亿+，40岁以上用户占比高</dd>
+      <dt>分成比例</dt><dd>平台抽成约40-50%</dd>
+      <dt>内容要求</dt><dd>正能量、家庭向，避免敏感题材</dd>
+      <dt>适合类型</dt><dd>家庭伦理、养生、正能量逆袭</dd>
+    </dl>
+  </div>
+
+  <div class="platform-card reveal">
+    <h4>爱奇艺/优酷短剧 <span class="rating">★★☆☆☆ 长视频平台 · 精品化</span></h4>
+    <dl>
+      <dt>变现模式</dt><dd>会员分账 + 单片付费</dd>
+      <dt>用户规模</dt><dd>爱奇艺会员1亿+，优酷类似</dd>
+      <dt>分成比例</dt><dd>会员有效时长分账，千分钟约10-30元</dd>
+      <dt>内容要求</dt><dd>横屏/竖屏均可，品质要求高</dd>
+      <dt>适合类型</dt><dd>精品短剧、IP改编、高制作预算</dd>
+    </dl>
+  </div>
+
+  <h3 class="reveal">海外主流分发平台</h3>
+
+  <div class="platform-card reveal">
+    <h4>ReelShort <span class="rating">★★★★★ 海外短剧龙头 · 付费转化最强</span></h4>
+    <dl>
+      <dt>变现模式</dt><dd>IAP付费解锁，单集$0.99起，包月$9.99</dd>
+      <dt>用户规模</dt><dd>全球下载量5000万+，月活800万，北美/欧洲为主</dd>
+      <dt>分成比例</dt><dd>制作方获得付费收入的50-70%</dd>
+      <dt>内容要求</dt><dd>本土化剧情，英文配音，竖屏1-2分钟/集</dd>
+      <dt>适合类型</dt><dd>英文甜宠、狼人/吸血鬼、豪门逆袭</dd>
+    </dl>
+  </div>
+
+  <div class="platform-card reveal">
+    <h4>DramaBox <span class="rating">★★★☆☆ 东南亚强 · 多语言</span></h4>
+    <dl>
+      <dt>变现模式</dt><dd>IAP + 订阅，支持多语言</dd>
+      <dt>用户规模</dt><dd>东南亚月活2000万+，增长快</dd>
+      <dt>分成比例</dt><dd>制作方获得付费收入的40-60%</dd>
+      <dt>内容要求</dt><dd>东南亚本土化，印尼语/泰语/英语</dd>
+      <dt>适合类型</dt><dd>本土化豪门、宫斗、逆袭</dd>
+    </dl>
+  </div>
+
+  <div class="platform-card reveal">
+    <h4>YourChannel（自有渠道） <span class="rating">★★☆☆☆ 自主掌控 · 需自建流量</span></h4>
+    <dl>
+      <dt>变现模式</dt><dd>YouTube AdSense / 品牌赞助 / 自营商品</dd>
+      <dt>用户规模</dt><dd>取决于自有流量，天花板高但启动慢</dd>
+      <dt>分成比例</dt><dd>AdSense 55%归创作者，品牌赞助全得</dd>
+      <dt>内容要求</dt><dd>无强制限制，但需符合平台社区规范</dd>
+      <dt>适合类型</dt><dd>系列IP沉淀、品牌化运营</dd>
+    </dl>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- ===== Section 3: Integrator ===== -->
+<section id="integrator">
+  <h2 class="section-title reveal">第三方模型整合机构</h2>
+  <p class="section-subtitle reveal reveal-delay-1">WaveFunction、Liblib AI等机构通过聚合多个AI视频模型，为量产团队提供统一接口与参数管控。</p>
+
+  <h3 class="reveal">合作模式</h3>
+  <div class="feature-row">
+    <div class="feature-box reveal">
+      <div class="icon" style="background:rgba(0,113,227,0.08);">🔗</div>
+      <h4>打包授权</h4>
+      <p>一次性购买多个模型的聚合授权，月费/年费制，通常比单独购买便宜30-50%。</p>
+    </div>
+    <div class="feature-box reveal reveal-delay-1">
+      <div class="icon" style="background:rgba(255,149,0,0.08);">🎯</div>
+      <h4>定制微调</h4>
+      <p>基于客户IP角色，在整合机构的计算池中做LoRA微调，保证跨模型角色一致性。</p>
+    </div>
+    <div class="feature-box reveal reveal-delay-2">
+      <div class="icon" style="background:rgba(52,199,89,0.08);">☁️</div>
+      <h4>算力托管</h4>
+      <p>整合机构提供GPU池，按使用量计费，避免工作室自建算力基础设施。</p>
+    </div>
+    <div class="feature-box reveal reveal-delay-3">
+      <div class="icon" style="background:rgba(255,59,48,0.08);">👨‍💻</div>
+      <h4>技术驻场</h4>
+      <p>高级服务，整合机构派工程师入驻工作室，协助搭建AI制作流水线。</p>
+    </div>
+  </div>
+
+  <h3 class="reveal">收费方式参考</h3>
+  <div class="table-wrap reveal"><table>
+    <thead><tr><th>机构类型</th><th>起步月费</th><th>典型客户</th><th>价值点</th></tr></thead>
+    <tbody>
+      <tr><td><strong>模型聚合平台</strong></td><td>500-2,000元/月</td><td>个人创作者、小工作室</td><td>多模型85折、统一接口</td></tr>
+      <tr><td><strong>企业级整合</strong></td><td>5,000-20,000元/月</td><td>中型制作公司</td><td>定制微调、算力托管</td></tr>
+      <tr><td><strong>全流程服务商</strong></td><td>项目制30-100万/年</td><td>品牌方、大工作室</td><td>驻场支持、IP定制</td></tr>
+    </tbody>
+  </table></div>
+
+  <div class="highlight-banner reveal">
+    <h3>鸿利AI成像观点</h3>
+    <p>对于初创团队，<strong>不建议过早引入第三方整合机构</strong>。先用单一工具（Catimind Ani + 可灵）跑通流程，月产能稳定20集以上后，再考虑整合机构提升效率。过早引入会增加固定成本，压缩试错空间。</p>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- ===== Section 4: Business Model ===== -->
+<section id="business">
+  <h2 class="section-title reveal">项目管理型AI影视公司</h2>
+  <p class="section-subtitle reveal reveal-delay-1">不养大量全职制作人员，以项目管理为核心，将实际制作外包给自由职业者或小型工作室，通过工具标准化和流程管控保证出品质量。</p>
+
+  <h3 class="reveal">核心特征</h3>
+  <div class="feature-row">
+    <div class="feature-box reveal"><div class="icon" style="background:rgba(0,113,227,0.08);">🏗️</div><h4>轻资产</h4><p>核心团队4-8人，无固定制作厂房、大型算力集群，设备以办公电脑+软件订阅为主。</p></div>
+    <div class="feature-box reveal reveal-delay-1"><div class="icon" style="background:rgba(255,149,0,0.08);">📋</div><h4>项目制</h4><p>按单个短剧项目立项，项目结束即结算外包费用，无固定制作人员工资压力。</p></div>
+    <div class="feature-box reveal reveal-delay-2"><div class="icon" style="background:rgba(52,199,89,0.08);">🔧</div><h4>工具标准化</h4><p>规定外包方使用指定AI工具（Catimind Ani/可灵），确保不同外包方能产出风格一致的素材。</p></div>
+    <div class="feature-box reveal reveal-delay-3"><div class="icon" style="background:rgba(255,59,48,0.08);">🎯</div><h4>IP归属清晰</h4><p>合同中明确IP归项目管理方所有，外包方仅获得制作费，便于后续IP衍生开发。</p></div>
+  </div>
+
+  <h3 class="reveal">业务架构</h3>
+  <div class="process-flow reveal">
+    <div class="process-step">剧本策划</div><span class="process-arrow">→</span>
+    <div class="process-step">AI生成分镜</div><span class="process-arrow">→</span>
+    <div class="process-step">外包制作</div><span class="process-arrow">→</span>
+    <div class="process-step">内部质检</div><span class="process-arrow">→</span>
+    <div class="process-step">平台分发</div><span class="process-arrow">→</span>
+    <div class="process-step">分账结算</div>
+  </div>
+
+  <h3 class="reveal">盈利模式</h3>
+  <div class="table-wrap reveal"><table>
+    <thead><tr><th>收入来源</th><th>占比（预估）</th><th>说明</th></tr></thead>
+    <tbody>
+      <tr><td><strong>平台分账收入</strong></td><td>60-80%</td><td>来自红果、抖音小程序、ReelShort等的分账/付费收入</td></tr>
+      <tr><td><strong>品牌定制短剧</strong></td><td>10-20%</td><td>为品牌方定制AI短剧，收取制作费+分成</td></tr>
+      <tr><td><strong>IP授权/衍生</strong></td><td>5-10%</td><td>将爆款短剧IP授权给周边、游戏、出版等</td></tr>
+      <tr><td><strong>工具/培训</strong></td><td>0-5%</td><td>对外输出AI影视制作方法论、工具使用培训</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<hr class="divider">
+
+<!-- ===== Section 5: Ranking ===== -->
+<section id="ranking">
+  <h2 class="section-title reveal">AI制片行业深度分析与排名</h2>
+  <p class="section-subtitle reveal reveal-delay-1">从头部公司、标准工作流到最优人员编制的全景分析。</p>
+
+  <h3 class="reveal">国内头部盈利公司（2025-2026）</h3>
+  <div class="table-wrap reveal"><table>
+    <thead><tr><th>排名</th><th>公司</th><th>月均产量</th><th>核心工具</th><th>代表平台</th></tr></thead>
+    <tbody>
+      <tr><td>1</td><td><strong>九州文化</strong></td><td>300-500集</td><td>Catimind + 可灵</td><td>红果、抖音</td></tr>
+      <tr><td>2</td><td><strong>容量短剧</strong></td><td>200-400集</td><td>即梦 + 绘梦工坊</td><td>抖音、快手</td></tr>
+      <tr><td>3</td><td><strong>影谭工作室</strong></td><td>100-200集</td><td>可灵 + Runway</td><td>ReelShort、DramaBox</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3 class="reveal">海外头部盈利公司</h3>
+  <div class="table-wrap reveal"><table>
+    <thead><tr><th>排名</th><th>公司</th><th>月均产量</th><th>核心工具</th><th>代表平台</th></tr></thead>
+    <tbody>
+      <tr><td>1</td><td><strong>MegaShow</strong></td><td>500-800集</td><td>StoReel + Runway</td><td>ReelShort、DramaBox</td></tr>
+      <tr><td>2</td><td><strong>ShortMax</strong></td><td>300-600集</td><td>Sora + CINEPIX</td><td>全球多平台</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3 class="reveal">标准AI短剧制作工作流</h3>
+  <div class="process-flow reveal">
+    <div class="process-step">剧本（AI辅助）</div><span class="process-arrow">→</span>
+    <div class="process-step">分镜生成</div><span class="process-arrow">→</span>
+    <div class="process-step">AI视频生成</div><span class="process-arrow">→</span>
+    <div class="process-step">人工精修</div><span class="process-arrow">→</span>
+    <div class="process-step">配音/字幕</div><span class="process-arrow">→</span>
+    <div class="process-step">质检/打包</div>
+  </div>
+
+  <h3 class="reveal">最优人员编制（量产型）</h3>
+  <div class="table-wrap reveal"><table>
+    <thead><tr><th>角色</th><th>人数</th><th>主要职责</th><th>月成本</th></tr></thead>
+    <tbody>
+      <tr><td><strong>项目负责人</strong></td><td>1</td><td>IP策划、平台对接、进度管控</td><td>15,000-25,000</td></tr>
+      <tr><td><strong>剧本策划</strong></td><td>1-2</td><td>网文改编、分镜脚本</td><td>10,000-20,000</td></tr>
+      <tr><td><strong>AI制作工程师</strong></td><td>2-4</td><td>AI视频生成、参数调优</td><td>12,000-30,000</td></tr>
+      <tr><td><strong>质检/剪辑</strong></td><td>1-2</td><td>成片审核、剪辑拼接、字幕</td><td>8,000-15,000</td></tr>
+      <tr><td><strong>外包制作</strong></td><td>按需</td><td>批量Render、精修</td><td>按集结算</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<hr class="divider">
+
+<!-- ===== Section 6: Quantitative Analysis ===== -->
+<section id="analysis">
+  <h2 class="section-title reveal">成本结构与量化分析</h2>
+  <p class="section-subtitle reveal reveal-delay-1">基于2026年市场数据的成本拆解、ROI测算与盈亏平衡点分析。</p>
+
+  <h3 class="reveal">单集成本结构（国内IAA量产模式）</h3>
+  <div class="table-wrap reveal"><table>
+    <thead><tr><th>成本项</th><th>金额（元/集）</th><th>占比</th><th>可控性</th><th>费用细节</th></tr></thead>
+    <tbody>
+      <tr><td><strong>AI工具订阅</strong></td><td>8-15</td><td>20-30%</td><td><span class="signal" data-level="mid"><span></span><span></span><span></span><span></span><span></span></span><span class="signal-label mid">中</span></td><td>Catimind Ani年费1,980元（均164/月）+ 可灵黄金66元/月 + 有戏AI年费698元（均58/月），月均240元平摊到30集=8元/集；多项目并行可降至5元/集</td></tr>
+      <tr><td><strong>人工制作</strong></td><td>12-25</td><td>40-50%</td><td><span class="signal" data-level="high"><span></span><span></span><span></span><span></span><span></span></span><span class="signal-label high">较高</span></td><td>外包AI制作工程师按集结算：Catimind量产12-15元/集（含提示词+参数调优+连贯性管控）；可灵精修5-10元/集；内部自有工程师折算约20-25元/集（含社保）</td></tr>
+      <tr><td><strong>剧本/策划</strong></td><td>3-8</td><td>10-15%</td><td><span class="signal" data-level="high"><span></span><span></span><span></span><span></span><span></span></span><span class="signal-label high">较高</span></td><td>改编已有网文版权0-2元/集（买断版权的平摊）；原创剧本3,000-5,000元/100集=30-50元/集，但可多轮复用IP，平摊后3-8元/集；需注意版权合规</td></tr>
+      <tr><td><strong>配音/字幕</strong></td><td>1-3</td><td>3-5%</td><td><span class="signal" data-level="critical"><span></span><span></span><span></span><span></span><span></span></span><span class="signal-label critical">极高</span></td><td>AI配音：讯飞/阿里云0.2-0.5元/千字，单集500字=0.1-0.25元；字幕：CapCut/剪映自动生成免费；人工精修1-2元/集；完全可控，建议全流程AI化</td></tr>
+      <tr><td><strong>质检/迭代</strong></td><td>2-5</td><td>5-10%</td><td><span class="signal" data-level="high"><span></span><span></span><span></span><span></span><span></span></span><span class="signal-label high">较高</span></td><td>内部质检员平摊：8,000元/月÷30集=267元/集，但可多项目共享；外包质检1-3元/集（仅看连贯性/口型）；建立检查清单可降低50%成本</td></tr>
+      <tr><td><strong>合计</strong></td><td><strong>26-56</strong></td><td>100%</td><td>—</td><td>取中位数 <strong>35-45元/集</strong>；头部公司通过工具年费+外包规模化压至 <strong>20-30元/集</strong></td></tr>
+    </tbody>
+  </table></div>
+  <p class="reveal"><strong>可控性评级说明：</strong>信号格越多代表成本可控性越高。配音字幕已实现高度AI化，是成本管控的最佳切入点；AI工具订阅受限于厂商定价策略，可控性相对较低。</p>
+
+  <h3 class="reveal">单集成本结构（海外精品付费模式 · ReelShort路线）</h3>
+  <div class="table-wrap reveal"><table>
+    <thead><tr><th>成本项</th><th>金额（美元/集）</th><th>占比</th><th>可控性</th><th>费用细节</th></tr></thead>
+    <tbody>
+      <tr><td><strong>AI工具订阅</strong></td><td>3-8</td><td>10-15%</td><td><span class="signal" data-level="mid"><span></span><span></span><span></span><span></span><span></span></span><span class="signal-label mid">中</span></td><td>Runway专业版$128/月 + Sora Pro $200/月，多项目平摊；StoReel年费$490均到30集=$16/集，但Producing Quality可提升至$2-5/集；海外工具以美元计价，需关注汇率波动</td></tr>
+      <tr><td><strong>人工制作</strong></td><td>15-40</td><td>50-60%</td><td><span class="signal" data-level="high"><span></span><span></span><span></span><span></span><span></span></span><span class="signal-label high">较高</span></td><td>海外外包工程师$10-25/集（印度/东南亚）；欧美本地工程师$30-60/集；本土化剧本适配额外$5-10/集；建议建立海外外包人才池，月薪制比按集结算节省20-30%</td></tr>
+      <tr><td><strong>本土化/配音</strong></td><td>5-15</td><td>15-20%</td><td><span class="signal" data-level="high"><span></span><span></span><span></span><span></span><span></span></span><span class="signal-label high">较高</span></td><td>专业英文配音$50-100/集（母语演员）；AI英文配音$2-5/集（ElevenLabs）；多语言字幕$1-3/集；本土化剧本结构改造$200-500/项目；精细化本土化是海外高转化的核心</td></tr>
+      <tr><td><strong>平台分成预留</strong></td><td>—</td><td>平台抽30-50%</td><td><span class="signal" data-level="low"><span></span><span></span><span></span><span></span><span></span></span><span class="signal-label low">低</span></td><td>ReelShort/DramaBox平台抽成30-50%，计算ROI时务必扣除；部分平台有保底分账政策，可谈判</td></tr>
+      <tr><td><strong>合计（制作成本）</strong></td><td><strong>23-63</strong></td><td>100%</td><td>—</td><td>取中位数 <strong>$35-50/集</strong>；加上平台抽成，单集综合成本$50-75；付费单价$0.99-1.99/集，需10-20集转化率支撑回本</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3 class="reveal">ROI测算模型</h3>
+  <div class="highlight-banner reveal">
+    <h3>场景一：国内IAA量产（红果+抖音小程序）</h3>
+    <p><strong>投入：</strong>单集成本35元 × 30集 = 1,050元/项目<br>
+    <strong>收入：</strong>红果IAA分账约500-2,000元/项目（取决于播放量）<br>
+    <strong>ROI：</strong>播放量达5万次可回本；达20万次ROI 2-5x<br>
+    <strong>关键：</strong>选题精准度 &gt; 制作精度，爽剧在红果的爆款率约5-10%</p>
+  </div>
+  <div class="highlight-banner reveal" style="border-color:rgba(52,199,89,0.15);background:linear-gradient(135deg,rgba(52,199,89,0.05) 0%,rgba(52,199,89,0.01) 100%);">
+    <h3>场景二：海外精品付费（ReelShort路线）</h3>
+    <p><strong>投入：</strong>单集成本$50 × 20集 = $1,000/项目<br>
+    <strong>收入：</strong>ReelShort付费分成$1,500-5,000/项目（中位数$3,000）<br>
+    <strong>ROI：</strong>转化率3-5%的项目ROI 1.5-5x；爆款（转化率&gt;8%）ROI 10-30x<br>
+    <strong>关键：</strong>本土化剧本质量决定转化率，比制作精度更关键</p>
+  </div>
+  <div class="highlight-banner reveal" style="border-color:rgba(255,149,0,0.15);background:linear-gradient(135deg,rgba(255,149,0,0.05) 0%,rgba(255,149,0,0.01) 100%);">
+    <h3>场景三：轻资产IP孵化（项目管理型）</h3>
+    <p><strong>投入：</strong>月固定成本约3-5万（4人核心团队）+ 制作成本<br>
+    <strong>收入：</strong>项目制收费（5-15万/项目）+ 分账收入<br>
+    <strong>ROI：</strong>月产2个项目可盈亏平衡；月产4个项目ROI 3-8x<br>
+    <strong>关键：</strong>IP归属 + 系列化能力，单IP可反复变现</p>
+  </div>
+
+  <h3 class="reveal">盈亏平衡点分析</h3>
+  <div class="table-wrap reveal"><table>
+    <thead><tr><th>模式</th><th>月固定成本</th><th>单集边际成本</th><th>盈亏平衡产量</th><th>回本周期</th></tr></thead>
+    <tbody>
+      <tr><td><strong>国内IAA量产</strong></td><td>2-4万</td><td>30-40元</td><td>10-15集/月</td><td>2-4个月</td></tr>
+      <tr><td><strong>海外精品付费</strong></td><td>3-6万</td><td>$35-50</td><td>5-10集/月</td><td>3-6个月</td></tr>
+      <tr><td><strong>轻资产IP运营</strong></td><td>3-5万</td><td>25-45元</td><td>—</td><td>4-8个月（IP沉淀期）</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<hr class="divider">
+
+<!-- ===== Section 7: Entry Strategy ===== -->
+<section id="strategy">
+  <h2 class="section-title reveal">进入策略与执行路线图</h2>
+  <p class="section-subtitle reveal reveal-delay-1">分阶段推进，从低成本验证到规模化量产，最终建立IP壁垒。</p>
+
+  <div class="stage-card reveal">
+    <div class="stage-header">
+      <h4>第一阶段：验证跑通期</h4>
+      <div class="stage-subtitle">核心目标：跑通"工具→成片→平台→分账"最小闭环，验证选题与平台的匹配度</div>
+    </div>
+    <div class="stage-body">
+      <h5>核心任务</h5>
+      <ul>
+        <li>选定1-2个AI工具（推荐：Catimind Ani年费 + 可灵黄金），完成工具学习</li>
+        <li>制作3-5集试水短片（5-10分钟总时长），投放红果/抖音小程序测试数据</li>
+        <li>分析完播率、点击率、分账收入，判断是否继续投入</li>
+        <li>完成首个完整项目（20-30集），走通平台分账全流程</li>
+      </ul>
+      <h5>资源配置</h5>
+      <div class="table-wrap"><table class="stage-table">
+        <thead><tr><th>配置项</th><th>详情</th></tr></thead>
+        <tbody>
+          <tr><td><strong>团队配置</strong></td><td>核心2人：项目负责人（兼剧本）1人 + AI制作工程师（外包或兼职）1人</td></tr>
+          <tr><td><strong>工具配置</strong></td><td>Catimind Ani年费1,980元 + 可灵黄金66元/月 + 有戏AI年费698元，月均约240元；CapCut/剪映（免费）</td></tr>
+          <tr><td><strong>月支出</strong></td><td>固定：工具240元 + 服务器/存储200元 = 约440元；制作成本按集结算，3-5集试水总成本约500-1,500元</td></tr>
+          <tr><td><strong>内容产量</strong></td><td>月产1个试水项目（20-30集）或3-5个短片（3-5集 each）</td></tr>
+          <tr><td><strong>预期收入</strong></td><td>首月不确定；第2-3月若有爆款，单项目分账500-3,000元；月均500-2,000元</td></tr>
+          <tr><td><strong>阶段目标</strong></td><td>至少1个项目分账收入 &gt; 制作成本，验证最小闭环可行</td></tr>
+        </tbody>
+      </table></div>
+    </div>
+  </div>
+
+  <div class="stage-card reveal">
+    <div class="stage-header">
+      <h4>第二阶段：规模化量产期</h4>
+      <div class="stage-subtitle">核心目标：建立稳定产能，形成选题—制作—分发标准化流程，实现正向现金流</div>
+    </div>
+    <div class="stage-body">
+      <h5>核心任务</h5>
+      <ul>
+        <li>扩充核心团队至4-6人，引入专职剧本策划和质检</li>
+        <li>建立外包制作人才池（3-5个稳定外包方），实现产能弹性扩张</li>
+        <li>同时运营国内（红果+抖音）和海外（ReelShort）双线，分散风险</li>
+        <li>月产4-8个项目，形成数据积累，迭代选题决策模型</li>
+        <li>开始尝试IP系列化（同一世界观下的多季短剧）</li>
+      </ul>
+      <h5>资源配置</h5>
+      <div class="table-wrap"><table class="stage-table">
+        <thead><tr><th>配置项</th><th>详情</th></tr></thead>
+        <tbody>
+          <tr><td><strong>团队配置</strong></td><td>全职4-6人：项目负责人1 + 剧本策划1-2 + AI制作工程师1-2 + 质检/剪辑1；外包制作池3-5人</td></tr>
+          <tr><td><strong>工具配置</strong></td><td>第一阶段工具全套 + 增加即梦AI标准版199元/月（精品线）+ StoReel年费$490（海外线）；月均工具支出约600-900元</td></tr>
+          <tr><td><strong>月支出</strong></td><td>固定：人员工资4-8万 + 工具600-900元 + 运营杂费2,000元 = 约5-9万/月；制作成本按集结算，月产120-240集=约4,000-12,000元</td></tr>
+          <tr><td><strong>内容产量</strong></td><td>月产4-8个项目（20-30集 each）= 80-240集/月；其中国内60-80%，海外20-40%</td></tr>
+          <tr><td><strong>预期收入</strong></td><td>国内IAA分账月均2-8万；海外付费分成月均$2,000-8,000（约1.5-6万）；合计月均4-14万；正向现金流</td></tr>
+          <tr><td><strong>阶段目标</strong></td><td>月净利润 &gt; 0，且至少有1个IP项目进入系列化开发</td></tr>
+        </tbody>
+      </table></div>
+    </div>
+  </div>
+
+  <div class="stage-card reveal">
+    <div class="stage-header">
+      <h4>第三阶段：品牌化与IP沉淀期</h4>
+      <div class="stage-subtitle">核心目标：从"制作方"升级为"IP持有方"，建立竞争壁垒，实现IP的多轮变现</div>
+    </div>
+    <div class="stage-body">
+      <h5>核心任务</h5>
+      <ul>
+        <li>注册"鸿利AI成像"商标/品牌，在所有平台建立官方账号</li>
+        <li>重点运营1-2个爆款IP，开发周边、番外、有声书等衍生品</li>
+        <li>探索品牌定制短剧（为品牌方制作AI短剧，收取制作费+分成）</li>
+        <li>建立AI影视制作方法论体系，对外输出培训/咨询服务</li>
+        <li>考虑引入外部投资，加速IP矩阵扩张</li>
+      </ul>
+      <h5>资源配置</h5>
+      <div class="table-wrap"><table class="stage-table">
+        <thead><tr><th>配置项</th><th>详情</th></tr></thead>
+        <tbody>
+          <tr><td><strong>团队配置</strong></td><td>全职6-10人：增加IP运营1 + 商务/品牌合作1 + 海外本土化专员1；制作团队可部分外包化</td></tr>
+          <tr><td><strong>工具配置</strong></td><td>全工具链 + 增加企业级整合机构服务（可选，月5,000-20,000元）；关注Sora 3.0等新模型</td></tr>
+          <tr><td><strong>月支出</strong></td><td>固定：人员工资8-15万 + 工具及整合服务0.5-2万 + IP运营费用2-5万 = 约11-22万/月</td></tr>
+          <tr><td><strong>内容产量</strong></td><td>精品化优先，月产2-4个高质量IP项目 + 系列化续作；总量可降至60-120集/月，但单集价值提升</td></tr>
+          <tr><td><strong>预期收入</strong></td><td>分账收入 + IP授权/衍生 + 品牌定制 + 培训咨询；月均15-40万；净利润率20-35%</td></tr>
+          <tr><td><strong>阶段目标</strong></td><td>"鸿利AI成像"成为AI短剧行业有认知度的品牌；至少1个IP实现跨平台/跨形态变现</td></tr>
+        </tbody>
+      </table></div>
+    </div>
+  </div>
+
+  <h3 class="reveal">各阶段工具配置总览</h3>
+  <div class="table-wrap reveal"><table>
+    <thead><tr><th>阶段</th><th>核心工具</th><th>月均工具成本</th><th>关键决策点</th></tr></thead>
+    <tbody>
+      <tr><td><strong>第一阶段</strong></td><td>Catimind Ani + 可灵</td><td>约240元</td><td>工具是否顺手？成片质量是否达标？</td></tr>
+      <tr><td><strong>第二阶段</strong></td><td>第一阶段 + 即梦 + StoReel</td><td>约600-900元</td><td>是否需要精品线？是否拓展海外？</td></tr>
+      <tr><td><strong>第三阶段</strong></td><td>全工具链 + 可选整合机构</td><td>500-20,000元</td><td>IP溢价是否覆盖增加的成本？</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<hr class="divider">
+
+<!-- ===== Section 8: Compliance & Risk (项目内嵌) ===== -->
+<section id="risk">
+  <h2 class="section-title reveal">项目合规架构与风控体系</h2>
+  <p class="section-subtitle reveal reveal-delay-1">鸿利AI成像在项目全周期中内嵌的合规标准与风控机制，确保每一步运营都有据可依、有章可循。</p>
+
+  <h3 class="reveal">项目合规标准</h3>
+
+  <div class="compliance-card reveal">
+    <div class="compliance-header">
+      <div class="comp-num">1</div>
+      <h4>网络视听节目制作备案</h4>
+      <div class="comp-meter">
+        <span class="signal" data-level="critical"><span></span><span></span><span></span><span></span><span></span></span>
+        <span class="signal-label critical">核心管控</span>
+      </div>
+    </div>
+    <div class="compliance-body">
+      <div class="comp-label">适用规范</div>
+      <p>《互联网视听节目服务管理规定》（国家广电总局）。所有在境内传播的短剧/网络剧均需备案。</p>
+      <div class="comp-label">项目执行标准</div>
+      <p>重点网络剧（含短剧）向省级广电部门备案，获取《网络剧片发行许可证》或备案号。平台（红果/抖音）上线前审核备案号。2024年起短剧强制备案已全面落地，无备案号无法在主流平台分发。</p>
+      <div class="comp-label">落地执行方案</div>
+      <p>与有备案资质的合作方联合出品（挂靠），或自行申请《信息网络传播视听节目许可证》（门槛高，建议初期挂靠）。在剧本阶段即进行合规自查，将备案流程纳入项目启动标准 checklist，避免上线前被下架。</p>
+      <div class="comp-label">风险隔离机制</div>
+      <p>轻则平台下架、停止分账；重则罚款1-5万、列入行业黑名单、追究刑事责任（涉及敏感内容）。通过前置备案流程，从源头隔离此类风险。</p>
+    </div>
+  </div>
+
+  <div class="compliance-card reveal">
+    <div class="compliance-header">
+      <div class="comp-num">2</div>
+      <h4>著作权与AI生成内容版权</h4>
+      <div class="comp-meter">
+        <span class="signal" data-level="high"><span></span><span></span><span></span><span></span><span></span></span>
+        <span class="signal-label high">重点管控</span>
+      </div>
+    </div>
+    <div class="compliance-body">
+      <div class="comp-label">适用规范</div>
+      <p>《著作权法》+《生成式人工智能服务管理暂行办法》。AI生成内容的版权归属目前法律界仍有争议，但平台普遍要求制作方提供版权承诺函。</p>
+      <div class="comp-label">项目执行标准</div>
+      <p>剧本改编需获得原著作者授权（网文平台有改编授权购买通道）。AI生成视频若使用真人LoRA，需获得本人授权。背景音乐、音效、字体需使用无版权或已授权素材。</p>
+      <div class="comp-label">落地执行方案</div>
+      <p>改编网文优先选择阅文/掌阅等有改编授权协议的平台购买。自建角色LoRA仅使用签约演员/员工形象。背景音乐使用YouTube Audio Library/网易云音乐版权库等免费授权素材。在平台上传时勾选「原创」或上传授权证明。每份剧本留存授权证明，建立版权审核SOP。</p>
+      <div class="comp-label">风险隔离机制</div>
+      <p>版权方投诉将导致平台下架与冻结分账；被起诉赔偿金额通常为获利金额的1-3倍，或固定赔偿5-50万。爆款内容更易被版权方关注，前置版权审核可有效隔离。</p>
+    </div>
+  </div>
+
+  <div class="compliance-card reveal">
+    <div class="compliance-header">
+      <div class="comp-num">3</div>
+      <h4>内容审核与题材限制</h4>
+      <div class="comp-meter">
+        <span class="signal" data-level="high"><span></span><span></span><span></span><span></span><span></span></span>
+        <span class="signal-label high">重点管控</span>
+      </div>
+    </div>
+    <div class="compliance-body">
+      <div class="comp-label">适用规范</div>
+      <p>《网络短视频内容审核标准细则》+ 各平台社区规范。涉政、涉军、涉毒、过度暴力/色情暗示均禁止。</p>
+      <div class="comp-label">项目执行标准</div>
+      <p>短剧需避免：霸凌过度渲染、复仇美化犯罪、灵异封建迷信、未经许可的医疗/法律专业内容。2024年3月起广电总局新增短剧审核要求：需提交完整剧本供初审。各平台（抖音/红果）有各自更细的审核规则，需在制作前查阅最新版。</p>
+      <div class="comp-label">落地执行方案</div>
+      <p>制作前查阅目标平台最新的《短剧内容审核规范》。建立剧本「红线清单」，包含禁止题材、敏感词库。成片上传前用AI预审工具（抖音/红果均提供）做合规预检。在剧本阶段由专人做合规审核，而非成片后补救。</p>
+      <div class="comp-label">风险隔离机制</div>
+      <p>轻则单集下架、限流；重则整个项目下架、账号封禁、纳入平台黑名单。题材擦边是新手最容易踩的坑，前置审核可将风险降至最低。</p>
+    </div>
+  </div>
+
+  <div class="compliance-card reveal">
+    <div class="compliance-header">
+      <div class="comp-num">4</div>
+      <h4>海外内容合规（GDPR/CCPA + 本土文化）</h4>
+      <div class="comp-meter">
+        <span class="signal" data-level="high"><span></span><span></span><span></span><span></span><span></span></span>
+        <span class="signal-label high">重点管控</span>
+      </div>
+    </div>
+    <div class="compliance-body">
+      <div class="comp-label">适用规范</div>
+      <p>GDPR（欧盟）+ CCPA（加州）+ 各目标市场内容分级制度（如美国TV-14、英国BBFC）。</p>
+      <div class="comp-label">项目执行标准</div>
+      <p>收集欧洲用户数据需遵守GDPR（明确告知+用户同意）。内容需符合目标市场文化禁忌（如中东市场禁止露骨内容、印度市场需注意宗教敏感）。ReelShort等平台对内容分级有明确要求，需在上传时选择正确分级。</p>
+      <div class="comp-label">落地执行方案</div>
+      <p>初期聚焦1-2个目标市场（推荐：北美+东南亚英文圈），深入研究当地合规要求。聘请当地顾问（兼职）做内容文化适配审核。用户数据收集使用第三方合规工具（如OneTrust）。第一阶段聚焦国内，第二阶段拓展海外时再专项投入合规资源。</p>
+      <div class="comp-label">风险隔离机制</div>
+      <p>GDPR违规罚款可达全球营收的4%或2000万欧元（取高）；文化冒犯导致品牌在目标市场永久封禁。海外合规复杂度远高于国内，分阶段投入可完全规避早期风险。</p>
+    </div>
+  </div>
+
+  <div class="compliance-card reveal">
+    <div class="compliance-header">
+      <div class="comp-num">5</div>
+      <h4>平台协议与分账规则变更</h4>
+      <div class="comp-meter">
+        <span class="signal" data-level="high"><span></span><span></span><span></span><span></span><span></span></span>
+        <span class="signal-label high">重点管控</span>
+      </div>
+    </div>
+    <div class="compliance-body">
+      <div class="comp-label">适用规范</div>
+      <p>各平台保留随时调整分账比例、审核标准、推荐算法的权利，且通常不另行单独通知。红果2024年曾将IAA分账比例从50%下调至30-50%区间（按项目质量浮动）。</p>
+      <div class="comp-label">落地执行方案</div>
+      <p>多平台布局，避免单一平台占比超50%。每月查阅平台公告。与平台运营建立直接联系（微信/邮件），获取政策调整提前通知。</p>
+      <div class="comp-label">风险隔离机制</div>
+      <p>本质是渠道依赖风险，无法完全避免，但通过多平台分散可将影响降至可控范围。</p>
+    </div>
+  </div>
+
+  <div class="compliance-card reveal">
+    <div class="compliance-header">
+      <div class="comp-num">6</div>
+      <h4>AI生成内容标识义务</h4>
+      <div class="comp-meter">
+        <span class="signal" data-level="low"><span></span><span></span><span></span><span></span><span></span></span>
+        <span class="signal-label low">常规管控</span>
+      </div>
+    </div>
+    <div class="compliance-body">
+      <div class="comp-label">适用规范</div>
+      <p>《生成式人工智能服务管理暂行办法》规定：AI生成内容需显著标识，避免误导公众认为系人工制作。</p>
+      <div class="comp-label">项目执行标准</div>
+      <p>2024年起部分平台（抖音/微信）已要求在AI生成内容中添加「此内容为AI生成」标识。短剧目前执行尺度较宽松，但趋势是越来越严格。</p>
+      <div class="comp-label">落地执行方案</div>
+      <p>在片头/片尾添加「AI生成技术制作」字样（2秒以上）。关注国家网信办最新动态，及时调整。标识本身不影响观看体验，建议主动添加。</p>
+      <div class="comp-label">风险隔离机制</div>
+      <p>目前执行较宽松，主动添加标识即可完全合规。保持关注政策动态即可。</p>
+    </div>
+  </div>
+
+  <h3 class="reveal">项目风控矩阵</h3>
+  <div class="table-wrap reveal"><table>
+    <thead><tr><th>风险项</th><th>暴露频率</th><th>影响评估</th><th>风险本质分析</th><th>项目管控方案</th></tr></thead>
+    <tbody>
+      <tr>
+        <td><strong>平台政策突变</strong></td>
+        <td><span class="signal" data-level="high"><span></span><span></span><span></span><span></span><span></span></span></td>
+        <td><span class="signal" data-level="mid"><span></span><span></span><span></span><span></span><span></span></span></td>
+        <td>平台分账比例、流量算法、审核标准均可能随时调整，且不影响已签署的合作协议（平台有权单方修改服务条款）。本质是渠道依赖风险，解决核心是多渠道布局，避免单一平台占比超50%。</td>
+        <td>多平台布局；每月查阅公告；建立平台关系</td>
+      </tr>
+      <tr>
+        <td><strong>版权纠纷</strong></td>
+        <td><span class="signal" data-level="mid"><span></span><span></span><span></span><span></span><span></span></span></td>
+        <td><span class="signal" data-level="high"><span></span><span></span><span></span><span></span><span></span></span></td>
+        <td>AI短剧版权归属法律界定模糊，但平台审核时会要求制作方承担全部版权责任。本质风险是内容资产不干净导致分账被冻结或索赔。建立版权SOP可将概率降至低。</td>
+        <td>剧本版权核查；使用授权素材；留存授权证明</td>
+      </tr>
+      <tr>
+        <td><strong>内容下架/违规</strong></td>
+        <td><span class="signal" data-level="high"><span></span><span></span><span></span><span></span><span></span></span></td>
+        <td><span class="signal" data-level="mid"><span></span><span></span><span></span><span></span><span></span></span></td>
+        <td>题材擦边、审核标准变化是新手最高频踩坑点。风险本质不是内容不好，而是内容触碰了审核红线却不自知。建立剧本阶段合规审核机制可有效规避。</td>
+        <td>剧本合规自查；关注审核标准更新；避免擦边题材</td>
+      </tr>
+      <tr>
+        <td><strong>工具/模型服务中断</strong></td>
+        <td><span class="signal" data-level="low"><span></span><span></span><span></span><span></span><span></span></span></td>
+        <td><span class="signal" data-level="mid"><span></span><span></span><span></span><span></span><span></span></span></td>
+        <td>AI工具厂商可能因政策或商业原因暂停服务（如2024年部分国外工具限制中国区访问）。本质是技术依赖风险，多工具备份（Catimind + 可灵 + 即梦）可将影响降至最低。</td>
+        <td>多工具备份；关注厂商公告；本地算力储备</td>
+      </tr>
+      <tr>
+        <td><strong>海外合规（GDPR等）</strong></td>
+        <td><span class="signal" data-level="mid"><span></span><span></span><span></span><span></span><span></span></span></td>
+        <td><span class="signal" data-level="high"><span></span><span></span><span></span><span></span><span></span></span></td>
+        <td>海外合规罚款金额巨大且执行严格，但仅在使用海外投放/支付/数据处理时触发。本质是业务国际化伴随的合规成本，第一阶段聚焦国内可完全规避，第二阶段拓展海外时再专项投入。</td>
+        <td>初期聚焦国内市场；海外拓展时聘请当地合规顾问</td>
+      </tr>
+      <tr>
+        <td><strong>汇率波动（海外收入）</strong></td>
+        <td><span class="signal" data-level="mid"><span></span><span></span><span></span><span></span><span></span></span></td>
+        <td><span class="signal" data-level="low"><span></span><span></span><span></span><span></span><span></span></span></td>
+        <td>海外收入以美元结算，人民币汇率波动会影响实际到手金额。本质是财务风险管理，可通过外汇对冲工具（如远期结售汇）或多元化货币收入结构缓解，对小规模团队影响有限。</td>
+        <td>美元收入部分结汇锁定汇率；多币种收入分散</td>
+      </tr>
+      <tr>
+        <td><strong>AI明星替身政策风险</strong></td>
+        <td><span class="signal" data-level="low"><span></span><span></span><span></span><span></span><span></span></span></td>
+        <td><span class="signal" data-level="high"><span></span><span></span><span></span><span></span><span></span></span></td>
+        <td>使用真人明星形象训练LoRA可能涉及肖像权侵权，2024年以来多个国家和地区在立法加强AI生成内容中肖像权保护。本质是前沿法律灰色地带风险，建议避免使用可辨识真人形象，使用原创角色或已签约模特。</td>
+        <td>不使用未授权明星形象；与演员签署AI使用权协议</td>
+      </tr>
+      <tr>
+        <td><strong>竞争加剧导致获量成本上升</strong></td>
+        <td><span class="signal" data-level="high"><span></span><span></span><span></span><span></span><span></span></span></td>
+        <td><span class="signal" data-level="mid"><span></span><span></span><span></span><span></span><span></span></span></td>
+        <td>2025-2026年AI短剧入局者激增，平台流量红利逐渐消退，分账单价有下降趋势。本质是行业周期性风险，应对核心是建立IP壁垒和品牌认知，从流量竞争升级为品牌竞争。</td>
+        <td>尽早建立IP矩阵；品牌化运营；提升内容差异化</td>
+      </tr>
+    </tbody>
+  </table></div>
+</section>
+
+<!-- ===== Footer ===== -->
+<footer>
+  <div class="footer-brand">鸿利<span>AI成像</span></div>
+  <p>本文档由鸿利AI成像整理发布，所引用的工具名称、平台信息、价格数据均基于公开信息整理，仅供行业研究与决策参考。</p>
+  <p>市场数据为估算值，不构成投资建议。各工具与平台的实际政策可能随时调整，请以官方最新公告为准。</p>
+  <p class="copyright">© 2026 鸿利AI成像 · Hongli AI Imaging. 保留所有权利。</p>
+  <p style="margin-top:16px; font-size:12px; color:var(--apple-text-3);">版本：v5 · 2026年7月 · 评估</p>
+</footer>
+
+<script>
+/* ===== Navigation Scroll Spy + Light/Dark toggle ===== */
+(function() {
+  const nav = document.getElementById('mainNav');
+  const navLinks = document.querySelectorAll('nav a[href^="#"]');
+  const sections = [];
+  navLinks.forEach(link => {
+    const id = link.getAttribute('href').slice(1);
+    const el = document.getElementById(id);
+    if (el) sections.push({ el, link });
+  });
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        navLinks.forEach(a => a.classList.remove('nav-active'));
+        const id = entry.target.id;
+        navLinks.forEach(a => {
+          if (a.getAttribute('href') === '#' + id) a.classList.add('nav-active');
+        });
+      }
+    });
+  }, { rootMargin: '-20% 0px -60% 0px', threshold: 0 });
+  sections.forEach(s => observer.observe(s.el));
+  navLinks.forEach(a => {
+    a.addEventListener('click', () => {
+      navLinks.forEach(x => x.classList.remove('nav-active'));
+      a.classList.add('nav-active');
+    });
+  });
+  /* Nav: dark over hero, light over content */
+  window.addEventListener('scroll', () => {
+    const hero = document.querySelector('.hero');
+    const heroBottom = hero ? hero.offsetHeight - 60 : 400;
+    const isLight = window.scrollY > heroBottom;
+    nav.classList.toggle('light', isLight);
+  }, { passive: true });
+})();
+
+/* ===== Apple-style Scroll Reveal ===== */
+(function() {
+  const reveals = document.querySelectorAll('.reveal');
+  const ro = new IntersectionObserver((entries, obs) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+        obs.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+  reveals.forEach(el => ro.observe(el));
+})();
+
+/* ===== Hero Star Particles ===== */
+(function() {
+  const container = document.getElementById('heroStars');
+  if (!container) return;
+  for (let i = 0; i < 60; i++) {
+    const star = document.createElement('div');
+    star.className = 'hero-star';
+    star.style.left = Math.random() * 100 + '%';
+    star.style.top = Math.random() * 100 + '%';
+    star.style.animationDelay = Math.random() * 5 + 's';
+    star.style.animationDuration = (4 + Math.random() * 4) + 's';
+    star.style.opacity = 0.3 + Math.random() * 0.5;
+    const size = 1 + Math.random() * 2.5;
+    star.style.width = size + 'px';
+    star.style.height = size + 'px';
+    container.appendChild(star);
+  }
+})();
+
+/* ===== Hero Title & Subtitle Animation ===== */
+(function() {
+  const titleEl = document.getElementById('heroTitle');
+  const subEl = document.getElementById('heroSub');
+  const titleText = 'AI影视全维度梳理';
+  const concepts = ['制作工具', '分发平台', '商业模式', '行业排名', '系统性全景分析', '为入局者提供可落地的决策依据'];
+
+  /* Build title: each character in a span */
+  titleEl.innerHTML = titleText.split('').map((ch, i) =>
+    `<span class="glow-letter" style="animation-delay:${0.8 + i * 0.1}s">${ch}</span>`
+  ).join('');
+
+  const totalTitleDelay = 0.8 + titleText.length * 0.1 + 0.4;
+  let conceptTimer = null;
+
+  function showConcepts() {
+    let idx = 0;
+    function next() {
+      if (idx >= concepts.length) {
+        const cur = subEl.querySelector('.cursor');
+        if (cur) cur.style.display = 'none';
+        return;
+      }
+      const span = document.createElement('span');
+      span.className = 'concept';
+      span.textContent = (idx > 0 ? '  ' : '') + concepts[idx];
+      if (idx === 0 || idx === 3) span.classList.add('amber');
+      subEl.appendChild(span);
+      requestAnimationFrame(() => {
+        requestAnimationFrame(() => span.classList.add('show'));
+      });
+      idx++;
+      conceptTimer = setTimeout(next, 650);
+    }
+    const cursor = document.createElement('span');
+    cursor.className = 'cursor show';
+    subEl.appendChild(cursor);
+    next();
+  }
+
+  setTimeout(showConcepts, totalTitleDelay * 1000);
+})();
+</script>
+
+</body>
+</html>

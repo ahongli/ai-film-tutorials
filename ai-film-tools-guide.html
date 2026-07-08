@@ -1,0 +1,852 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI电影制作工具专业指南 — 可灵3.0 / 即梦 / MiniMax</title>
+<style>
+:root {
+  --bg: #0d0d0f;
+  --surface: #1a1a1e;
+  --surface2: #222228;
+  --border: rgba(255,255,255,0.08);
+  --border2: rgba(255,255,255,0.15);
+  --text: #e8e8ec;
+  --text2: #9999a0;
+  --text3: #666670;
+  --accent-blue: #378ADD;
+  --accent-purple: #7F77DD;
+  --accent-teal: #1D9E75;
+  --accent-coral: #D85A30;
+  --accent-amber: #EF9F27;
+  --radius: 12px;
+  --radius-sm: 8px;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+  line-height: 1.7;
+  font-size: 15px;
+  padding: 0;
+}
+.container { max-width: 960px; margin: 0 auto; padding: 48px 24px 80px; }
+
+/* Header */
+.hero {
+  text-align: center;
+  padding: 48px 0 40px;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 48px;
+}
+.hero h1 {
+  font-size: 28px;
+  font-weight: 600;
+  letter-spacing: -0.5px;
+  margin-bottom: 12px;
+}
+.hero .subtitle {
+  font-size: 16px;
+  color: var(--text2);
+  max-width: 600px;
+  margin: 0 auto;
+}
+.hero .badge-row {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 24px;
+  flex-wrap: wrap;
+}
+.badge {
+  padding: 6px 16px;
+  border-radius: 20px;
+  font-size: 13px;
+  font-weight: 500;
+  border: 1px solid var(--border2);
+}
+.badge.kling { background: rgba(55,138,221,0.12); color: #5B9DE8; border-color: rgba(55,138,221,0.3); }
+.badge.jimeng { background: rgba(127,119,221,0.12); color: #9F97EC; border-color: rgba(127,119,221,0.3); }
+.badge.minimax { background: rgba(29,158,117,0.12); color: #3DBA8A; border-color: rgba(29,158,117,0.3); }
+
+/* Section */
+.section { margin-bottom: 56px; }
+.section-title {
+  font-size: 20px;
+  font-weight: 600;
+  margin-bottom: 8px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.section-title .icon {
+  width: 28px; height: 28px;
+  border-radius: var(--radius-sm);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 14px; font-weight: 700;
+}
+.section-desc { font-size: 14px; color: var(--text2); margin-bottom: 24px; }
+
+/* Platform card */
+.platform-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 32px;
+  margin-bottom: 24px;
+}
+.platform-header {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+.platform-logo {
+  width: 52px; height: 52px;
+  border-radius: var(--radius-sm);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 22px; font-weight: 700;
+  flex-shrink: 0;
+}
+.platform-logo.kling { background: rgba(55,138,221,0.15); color: #5B9DE8; }
+.platform-logo.jimeng { background: rgba(127,119,221,0.15); color: #9F97EC; }
+.platform-logo.minimax { background: rgba(29,158,117,0.15); color: #3DBA8A; }
+.platform-name { font-size: 20px; font-weight: 600; }
+.platform-company { font-size: 13px; color: var(--text3); }
+
+/* Feature grid */
+.feature-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+  margin-bottom: 24px;
+}
+@media (max-width: 640px) { .feature-grid { grid-template-columns: 1fr; } }
+.feature-item {
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 14px 16px;
+}
+.feature-item .label {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text);
+  margin-bottom: 4px;
+}
+.feature-item .desc {
+  font-size: 12px;
+  color: var(--text2);
+}
+
+/* Price table */
+.price-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-bottom: 20px;
+  font-size: 13px;
+}
+.price-table th {
+  text-align: left;
+  padding: 12px 14px;
+  font-weight: 500;
+  color: var(--text2);
+  border-bottom: 1px solid var(--border2);
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+.price-table td {
+  padding: 12px 14px;
+  border-bottom: 1px solid var(--border);
+}
+.price-table tr:last-child td { border-bottom: none; }
+.price-table .plan-name { font-weight: 500; }
+.price-table .price { color: var(--accent-amber); font-weight: 500; }
+
+/* Payment box */
+.payment-box {
+  background: var(--surface2);
+  border: 1px solid var(--border2);
+  border-radius: var(--radius-sm);
+  padding: 20px;
+  margin-top: 16px;
+}
+.payment-box .title {
+  font-size: 14px;
+  font-weight: 500;
+  margin-bottom: 12px;
+  display: flex; align-items: center; gap: 8px;
+}
+.payment-step {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 10px;
+  font-size: 13px;
+}
+.payment-step .num {
+  width: 22px; height: 22px;
+  border-radius: 50%;
+  background: var(--surface);
+  border: 1px solid var(--border2);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 11px; font-weight: 600;
+  flex-shrink: 0;
+  color: var(--text2);
+}
+.payment-step .text { color: var(--text2); line-height: 1.6; }
+.payment-step .text strong { color: var(--text); }
+
+/* Link button */
+.link-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 10px 20px;
+  border-radius: var(--radius-sm);
+  font-size: 14px;
+  font-weight: 500;
+  text-decoration: none;
+  border: 1px solid var(--border2);
+  transition: all 0.15s;
+  margin-top: 8px;
+}
+.link-btn:hover { border-color: var(--text3); }
+.link-btn.kling { background: rgba(55,138,221,0.1); color: #5B9DE8; border-color: rgba(55,138,221,0.3); }
+.link-btn.jimeng { background: rgba(127,119,221,0.1); color: #9F97EC; border-color: rgba(127,119,221,0.3); }
+.link-btn.minimax { background: rgba(29,158,117,0.1); color: #3DBA8A; border-color: rgba(29,158,117,0.3); }
+
+/* Pro tips */
+.tip-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--accent-amber);
+  border-radius: var(--radius-sm);
+  padding: 16px 20px;
+  margin-bottom: 12px;
+}
+.tip-card .tip-title {
+  font-size: 14px;
+  font-weight: 500;
+  margin-bottom: 6px;
+}
+.tip-card .tip-body {
+  font-size: 13px;
+  color: var(--text2);
+}
+
+/* Comparison table */
+.compare-wrap { overflow-x: auto; }
+.compare-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+  min-width: 600px;
+}
+.compare-table th, .compare-table td {
+  padding: 14px;
+  text-align: center;
+  border: 1px solid var(--border);
+}
+.compare-table th {
+  background: var(--surface2);
+  font-weight: 500;
+  font-size: 13px;
+}
+.compare-table td:first-child {
+  text-align: left;
+  font-weight: 500;
+  color: var(--text2);
+  background: var(--surface2);
+}
+.compare-table .best { color: var(--accent-teal); font-weight: 500; }
+
+/* Workflow */
+.workflow-step {
+  display: flex;
+  gap: 20px;
+  margin-bottom: 20px;
+  align-items: flex-start;
+}
+.workflow-step .step-num {
+  width: 36px; height: 36px;
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 15px; font-weight: 600;
+  flex-shrink: 0;
+}
+.workflow-step:nth-child(1) .step-num { background: rgba(55,138,221,0.15); color: #5B9DE8; }
+.workflow-step:nth-child(2) .step-num { background: rgba(127,119,221,0.15); color: #9F97EC; }
+.workflow-step:nth-child(3) .step-num { background: rgba(29,158,117,0.15); color: #3DBA8A; }
+.workflow-step:nth-child(4) .step-num { background: rgba(239,159,39,0.15); color: var(--accent-amber); }
+.workflow-step .step-content h4 { font-size: 15px; font-weight: 500; margin-bottom: 4px; }
+.workflow-step .step-content p { font-size: 13px; color: var(--text2); }
+.workflow-step .step-content .tool-tag {
+  display: inline-block;
+  padding: 2px 10px;
+  border-radius: 4px;
+  font-size: 12px;
+  font-weight: 500;
+  margin-right: 6px;
+  margin-top: 8px;
+}
+
+/* Footer */
+.footer {
+  text-align: center;
+  padding: 32px 0;
+  border-top: 1px solid var(--border);
+  margin-top: 48px;
+  font-size: 13px;
+  color: var(--text3);
+}
+
+/* Tag */
+.tag {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 4px;
+  font-size: 11px;
+  font-weight: 500;
+  margin-left: 6px;
+}
+.tag.pro { background: rgba(239,159,39,0.15); color: var(--accent-amber); }
+.tag.new { background: rgba(216,90,48,0.15); color: var(--accent-coral); }
+.tag.free { background: rgba(29,158,117,0.15); color: #3DBA8A; }
+</style>
+</head>
+<body>
+<div class="container">
+
+<!-- Hero -->
+<div class="hero">
+  <h1>AI电影制作工具专业指南</h1>
+  <p class="subtitle">可灵3.0 · 即梦AI · MiniMax海螺AI — 三大平台功能对比、专业用法与付费入口全解析</p>
+  <div class="badge-row">
+    <span class="badge kling">可灵 3.0 — 快手</span>
+    <span class="badge jimeng">即梦 AI — 字节跳动</span>
+    <span class="badge minimax">海螺 AI — MiniMax</span>
+  </div>
+</div>
+
+<!-- Comparison Table -->
+<div class="section">
+  <h2 class="section-title">三大平台核心能力对比</h2>
+  <p class="section-desc">根据你的AI电影制作需求，选择最适合的工具组合</p>
+  <div class="compare-wrap">
+    <table class="compare-table">
+      <thead>
+        <tr>
+          <th style="width:160px">能力维度</th>
+          <th>可灵 3.0</th>
+          <th>即梦 AI</th>
+          <th>海螺 AI (MiniMax)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>最大分辨率</td>
+          <td>1080p</td>
+          <td class="best">4K 导出</td>
+          <td>1080p</td>
+        </tr>
+        <tr>
+          <td>单次最大时长</td>
+          <td class="best">15 秒</td>
+          <td>10-30 秒</td>
+          <td>10 秒</td>
+        </tr>
+        <tr>
+          <td>视频延长</td>
+          <td class="best">最长 3 分钟</td>
+          <td>支持延长至分钟级</td>
+          <td>不支持</td>
+        </tr>
+        <tr>
+          <td>智能分镜系统</td>
+          <td class="best">原生支持（3.0核心）</td>
+          <td>不支持</td>
+          <td>Media Agent 自动编排</td>
+        </tr>
+        <tr>
+          <td>原生音画同步</td>
+          <td class="best">支持（多语混说）</td>
+          <td>不支持</td>
+          <td>不支持</td>
+        </tr>
+        <tr>
+          <td>角色一致性</td>
+          <td>图生视频+主体参考</td>
+          <td>OmniHuman 模型</td>
+          <td class="best">主体参考（一张图锁定）</td>
+        </tr>
+        <tr>
+          <td>物理模拟真实感</td>
+          <td>良好</td>
+          <td>良好</td>
+          <td class="best">行业领先（Hailuo 2.3）</td>
+        </tr>
+        <tr>
+          <td>AI 重打光</td>
+          <td>不支持</td>
+          <td>不支持</td>
+          <td class="best">支持（三组光源）</td>
+        </tr>
+        <tr>
+          <td>原生文字生成</td>
+          <td class="best">支持（字形精准）</td>
+          <td>支持</td>
+          <td>一般</td>
+        </tr>
+        <tr>
+          <td>中文语义理解</td>
+          <td>良好</td>
+          <td class="best">优秀</td>
+          <td>偶有偏差</td>
+        </tr>
+        <tr>
+          <td>相机运镜</td>
+          <td class="best">运动控制强</td>
+          <td>一般</td>
+          <td>较弱</td>
+        </tr>
+        <tr>
+          <td>免费额度</td>
+          <td>每日灵感值</td>
+          <td>每日 60-90 积分</td>
+          <td>每日 10 次生成 + 100 贝壳</td>
+        </tr>
+        <tr>
+          <td>起步付费</td>
+          <td>46 元/月（黄金）</td>
+          <td>69 元/月（连续包月）</td>
+          <td>$9.99/月 ≈ 73 元</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- Platform 1: Kling -->
+<div class="section">
+  <h2 class="section-title">
+    <span class="icon" style="background:rgba(55,138,221,0.15);color:#5B9DE8;">K</span>
+    可灵 3.0 — AI电影叙事之王
+  </h2>
+  <p class="section-desc">快手旗下，全球首个面向公众的真实影像级视频生成工具，3.0版本专为电影级叙事打造</p>
+
+  <div class="platform-card">
+    <div class="platform-header">
+      <div class="platform-logo kling">K</div>
+      <div>
+        <div class="platform-name">可灵 AI 3.0 <span class="tag new">最新</span></div>
+        <div class="platform-company">快手 · klingai.com</div>
+      </div>
+    </div>
+
+    <h3 style="font-size:15px;font-weight:500;margin-bottom:14px;">核心专业功能</h3>
+    <div class="feature-grid">
+      <div class="feature-item">
+        <div class="label">智能分镜系统</div>
+        <div class="desc">AI自动编排多镜头序列，自动调度景别与机位——从对话正反打到画外音，一键直出电影感</div>
+      </div>
+      <div class="feature-item">
+        <div class="label">15秒超长生成</div>
+        <div class="desc">单次生成3-15秒连续视频，支持3-15秒灵活时长，是标准5秒的3倍容量</div>
+      </div>
+      <div class="feature-item">
+        <div class="label">全能音画同步</div>
+        <div class="desc">角色定向驱动，想让谁说就谁说。支持中、英、日、韩、西多语种及方言，甚至多语混说</div>
+      </div>
+      <div class="feature-item">
+        <div class="label">视频角色主体</div>
+        <div class="desc">上传3-8秒角色视频，提取角色特征与原声音色，完美还原样貌、身形、神韵</div>
+      </div>
+      <div class="feature-item">
+        <div class="label">原生级文字</div>
+        <div class="desc">招牌、字幕细节保真，或生成全新文字内容，字迹清晰、结构严谨</div>
+      </div>
+      <div class="feature-item">
+        <div class="label">3.0 Omni 自定义分镜</div>
+        <div class="desc">镜头级精确掌控：指定每个镜头的时长、景别、视角、叙事内容及运镜方式</div>
+      </div>
+    </div>
+
+    <h3 style="font-size:15px;font-weight:500;margin-bottom:14px;margin-top:24px;">会员套餐与价格</h3>
+    <table class="price-table">
+      <thead>
+        <tr>
+          <th>套餐</th>
+          <th>价格</th>
+          <th>灵感值/月</th>
+          <th>核心权益</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="plan-name">免费版</td>
+          <td class="price">¥0</td>
+          <td>每日少量</td>
+          <td>基础生成，带水印，需排队</td>
+        </tr>
+        <tr>
+          <td class="plan-name">黄金会员</td>
+          <td class="price">首月¥46 / 后续¥58/月</td>
+          <td>660 点</td>
+          <td>不限并发、快速通道、高清增强、视频延长、去水印</td>
+        </tr>
+        <tr>
+          <td class="plan-name">铂金会员 <span class="tag pro">推荐专业</span></td>
+          <td class="price">首月¥186 / 后续¥234/月</td>
+          <td>3000 点</td>
+          <td>黄金全部权益 + 更高灵感值，适合专业团队高频使用</td>
+        </tr>
+        <tr>
+          <td class="plan-name">API 按量付费</td>
+          <td class="price">$6.99/月起</td>
+          <td>660 积分</td>
+          <td>3.0: $0.05/s · 3.0 Omni: $0.08/s · 按实际生成时长计费</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="payment-box">
+      <div class="title">付费入口 — 如何开通</div>
+      <div class="payment-step">
+        <div class="num">1</div>
+        <div class="text"><strong>网页端：</strong>访问 <a href="https://klingai.com/cn/" style="color:#5B9DE8;">klingai.com/cn</a>（国内版）或 <a href="https://klingai.com/" style="color:#5B9DE8;">klingai.com</a>（国际版），登录后点击页面右上角「<strong>升级会员</strong>」或「订阅」按钮</div>
+      </div>
+      <div class="payment-step">
+        <div class="num">2</div>
+        <div class="text"><strong>APP端：</strong>下载「可灵AI」APP（iOS/安卓），进入「我的」页面，点击「<strong>会员订阅</strong>」</div>
+      </div>
+      <div class="payment-step">
+        <div class="num">3</div>
+        <div class="text"><strong>选择套餐：</strong>选择黄金或铂金会员档位，系统引导完成支付</div>
+      </div>
+      <div class="payment-step">
+        <div class="num">4</div>
+        <div class="text"><strong>支付方式：</strong>微信支付、支付宝（国内版）；信用卡/PayPal（国际版）。支付后权益立即生效</div>
+      </div>
+      <a href="https://klingai.com/cn/" class="link-btn kling" target="_blank">前往可灵AI官网开通 →</a>
+    </div>
+  </div>
+</div>
+
+<!-- Platform 2: Jimeng -->
+<div class="section">
+  <h2 class="section-title">
+    <span class="icon" style="background:rgba(127,119,221,0.15);color:#9F97EC;">梦</span>
+    即梦 AI — 中文创意表达专家
+  </h2>
+  <p class="section-desc">字节跳动/剪映团队出品，中文语义理解最强，4K导出与OmniHuman数字人模型</p>
+
+  <div class="platform-card">
+    <div class="platform-header">
+      <div class="platform-logo jimeng">梦</div>
+      <div>
+        <div class="platform-name">即梦 AI (Dreamina)</div>
+        <div class="platform-company">字节跳动 · jimeng.jianying.com</div>
+      </div>
+    </div>
+
+    <h3 style="font-size:15px;font-weight:500;margin-bottom:14px;">核心专业功能</h3>
+    <div class="feature-grid">
+      <div class="feature-item">
+        <div class="label">4K 超清导出</div>
+        <div class="desc">会员支持4K分辨率导出，远超其他平台的1080p上限，满足大银幕放映需求</div>
+      </div>
+      <div class="feature-item">
+        <div class="label">OmniHuman 数字人</div>
+        <div class="desc">字节自研数字人模型，会员优先调用，一张照片即可生成会说话的数字人</div>
+      </div>
+      <div class="feature-item">
+        <div class="label">智能画布</div>
+        <div class="desc">多图AI融合、局部重绘、扩图等专业图像编辑能力，辅助电影分镜设计</div>
+      </div>
+      <div class="feature-item">
+        <div class="label">视频延长功能</div>
+        <div class="desc">单次10-30秒，配合延长功能可制作1分钟甚至更长的连贯短片</div>
+      </div>
+      <div class="feature-item">
+        <div class="label">中文语义理解</div>
+        <div class="desc">中文诗词意境、成语典故理解能力最强，创意表达丰富</div>
+      </div>
+      <div class="feature-item">
+        <div class="label">每日2线程并发</div>
+        <div class="desc">会员支持同时生成2个视频任务，大幅缩短等待时间</div>
+      </div>
+    </div>
+
+    <h3 style="font-size:15px;font-weight:500;margin-bottom:14px;margin-top:24px;">会员套餐与价格</h3>
+    <table class="price-table">
+      <thead>
+        <tr>
+          <th>套餐</th>
+          <th>价格</th>
+          <th>积分/月</th>
+          <th>核心权益</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="plan-name">免费版</td>
+          <td class="price">¥0</td>
+          <td>每日60-90分</td>
+          <td>基础生成，当日清零，带水印</td>
+        </tr>
+        <tr>
+          <td class="plan-name">连续包月</td>
+          <td class="price">¥69/月</td>
+          <td>505 积分</td>
+          <td>约168段5秒视频或2020张图，4K导出，2线程并发</td>
+        </tr>
+        <tr>
+          <td class="plan-name">年费 <span class="tag pro">性价比最高</span></td>
+          <td class="price">¥659/年</td>
+          <td>505 积分/月</td>
+          <td>连续包月全部权益，折合约¥55/月，节省约20%</td>
+        </tr>
+        <tr>
+          <td class="plan-name">高级会员</td>
+          <td class="price">¥199-299/月</td>
+          <td>日均~300积分</td>
+          <td>单次10-30秒视频，OmniHuman优先调用，视频延长至分钟级</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="payment-box">
+      <div class="title">付费入口 — 如何开通</div>
+      <div class="payment-step">
+        <div class="num">1</div>
+        <div class="text"><strong>网页端：</strong>访问 <a href="https://jimeng.jianying.com/" style="color:#9F97EC;">jimeng.jianying.com</a>，登录字节账号（抖音/剪映账号通用），点击右上角「<strong>升级会员</strong>」</div>
+      </div>
+      <div class="payment-step">
+        <div class="num">2</div>
+        <div class="text"><strong>APP端：</strong>在剪映APP内进入「即梦」模块，或下载独立「即梦AI」APP，进入「我的」→「<strong>会员中心</strong>」</div>
+      </div>
+      <div class="payment-step">
+        <div class="num">3</div>
+        <div class="text"><strong>选择套餐：</strong>选择连续包月、年费或高级会员，注意可随时取消自动续费</div>
+      </div>
+      <div class="payment-step">
+        <div class="num">4</div>
+        <div class="text"><strong>支付方式：</strong>微信支付、支付宝。积分立即到账，权益即时生效</div>
+      </div>
+      <a href="https://jimeng.jianying.com/" class="link-btn jimeng" target="_blank">前往即梦AI官网开通 →</a>
+    </div>
+  </div>
+</div>
+
+<!-- Platform 3: MiniMax -->
+<div class="section">
+  <h2 class="section-title">
+    <span class="icon" style="background:rgba(29,158,117,0.15);color:#3DBA8A;">M</span>
+    海螺 AI (MiniMax) — 物理真实感标杆
+  </h2>
+  <p class="section-desc">MiniMax/稀宇科技出品，物理模拟行业领先，主体参考与AI重打光功能独步全球</p>
+
+  <div class="platform-card">
+    <div class="platform-header">
+      <div class="platform-logo minimax">M</div>
+      <div>
+        <div class="platform-name">海螺 AI (Hailuo AI)</div>
+        <div class="platform-company">MiniMax稀宇科技 · hailuoai.com</div>
+      </div>
+    </div>
+
+    <h3 style="font-size:15px;font-weight:500;margin-bottom:14px;">核心专业功能</h3>
+    <div class="feature-grid">
+      <div class="feature-item">
+        <div class="label">Hailuo 2.3 物理模拟</div>
+        <div class="desc">布料、液体、风等材质仿真达行业领先水平，大型动态运镜下光影过渡接近实拍质感</div>
+      </div>
+      <div class="feature-item">
+        <div class="label">主体参考（角色一致性）</div>
+        <div class="desc">一张照片即可锁定角色面部特征，S2V-01模型实现，成本仅为传统方案的1%以下</div>
+      </div>
+      <div class="feature-item">
+        <div class="label">AI 重打光</div>
+        <div class="desc">添加最多三组光源（主光、逆光、发丝光），独立调节强度、角度、色温，伦勃朗光等高阶灯位精准还原</div>
+      </div>
+      <div class="feature-item">
+        <div class="label">Media Agent 全链路</div>
+        <div class="desc">描述即成片，AI自动完成脚本生成、素材匹配、剪辑合成全流程，支持上传素材个性化定制</div>
+      </div>
+      <div class="feature-item">
+        <div class="label">电影级运镜</div>
+        <div class="desc">支持推拉摇移与镜头跟随等运动控制，增强画面节奏感</div>
+      </div>
+      <div class="feature-item">
+        <div class="label">全模态创作</div>
+        <div class="desc">同一订阅池内调用视频、语音、音乐、图像生成模型，一站式完成AI电影制作</div>
+      </div>
+    </div>
+
+    <h3 style="font-size:15px;font-weight:500;margin-bottom:14px;margin-top:24px;">会员套餐与价格</h3>
+    <table class="price-table">
+      <thead>
+        <tr>
+          <th>套餐</th>
+          <th>价格</th>
+          <th>视频时长</th>
+          <th>核心权益</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="plan-name">免费版</td>
+          <td class="price">¥0</td>
+          <td>基础</td>
+          <td>每日10次生成+100贝壳，带水印，需排队，不可商用</td>
+        </tr>
+        <tr>
+          <td class="plan-name">标准版 Standard</td>
+          <td class="price">$9.99/月 ≈ ¥73</td>
+          <td>6秒 1080p</td>
+          <td>无水印商用，单线程处理</td>
+        </tr>
+        <tr>
+          <td class="plan-name">专业版 Pro <span class="tag pro">推荐</span></td>
+          <td class="price">$34.99/月 ≈ ¥255</td>
+          <td>10秒 1080p</td>
+          <td>2个并行任务，无水印商用，甜点级选择</td>
+        </tr>
+        <tr>
+          <td class="plan-name">大师版 Master</td>
+          <td class="price">$79.99/月 ≈ ¥580</td>
+          <td>10秒 1080p</td>
+          <td>更高积分额度，适合中小型工作室</td>
+        </tr>
+        <tr>
+          <td class="plan-name">终极版 Ultra</td>
+          <td class="price">$124.99/月 ≈ ¥910</td>
+          <td>10秒 1080p</td>
+          <td>无限次访问Hailuo 1.0模型</td>
+        </tr>
+        <tr>
+          <td class="plan-name">顶配版 Max</td>
+          <td class="price">$199.99/月 ≈ ¥1,460</td>
+          <td>10秒 1080p</td>
+          <td>无限量访问Hailuo 1.0+2.0模型</td>
+        </tr>
+        <tr>
+          <td class="plan-name">国内版 (App Store)</td>
+          <td class="price">¥68-¥1,399/月</td>
+          <td>同上</td>
+          <td>权益略有差异，支持微信/支付宝</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="payment-box">
+      <div class="title">付费入口 — 如何开通</div>
+      <div class="payment-step">
+        <div class="num">1</div>
+        <div class="text"><strong>国内网页端：</strong>访问 <a href="https://hailuoai.com/" style="color:#3DBA8A;">hailuoai.com</a>，注册登录后点击右上角「<strong>升级</strong>」或「订阅」</div>
+      </div>
+      <div class="payment-step">
+        <div class="num">2</div>
+        <div class="text"><strong>APP端：</strong>在应用商店搜索「海螺AI」下载APP（iOS/安卓），进入「我的」→「<strong>会员</strong>」</div>
+      </div>
+      <div class="payment-step">
+        <div class="num">3</div>
+        <div class="text"><strong>国际版：</strong>访问 hailuoai.video（海外版），支持信用卡/PayPal支付，套餐为美元计价</div>
+      </div>
+      <div class="payment-step">
+        <div class="num">4</div>
+        <div class="text"><strong>支付方式：</strong>国内版支持微信支付、支付宝；国际版支持Visa/Mastercard/PayPal。注意：国际版需要海外信用卡或虚拟卡</div>
+      </div>
+      <a href="https://hailuoai.com/" class="link-btn minimax" target="_blank">前往海螺AI官网开通 →</a>
+    </div>
+  </div>
+</div>
+
+<!-- Professional Workflow -->
+<div class="section">
+  <h2 class="section-title">AI电影专业制作工作流</h2>
+  <p class="section-desc">三大平台协同使用，发挥各自优势，打造完整AI电影</p>
+
+  <div style="background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:32px;">
+    <div class="workflow-step">
+      <div class="step-num">1</div>
+      <div class="step-content">
+        <h4>剧本与分镜设计</h4>
+        <p>用文字描述每个镜头的画面内容、景别、运镜方式。即梦AI的中文语义理解最强，适合生成概念图和分镜画面</p>
+        <span class="tool-tag" style="background:rgba(127,119,221,0.15);color:#9F97EC;">即梦 AI — 文生图/智能画布</span>
+      </div>
+    </div>
+    <div class="workflow-step">
+      <div class="step-num">2</div>
+      <div class="step-content">
+        <h4>角色锁定与视频生成</h4>
+        <p>用海螺AI的主体参考功能锁定主角形象，生成物理真实感极强的角色动作场景。适合产品展示、人物特写、环境互动</p>
+        <span class="tool-tag" style="background:rgba(29,158,117,0.15);color:#3DBA8A;">海螺 AI — 图生视频+主体参考</span>
+      </div>
+    </div>
+    <div class="workflow-step">
+      <div class="step-num">3</div>
+      <div class="step-content">
+        <h4>多镜头叙事与音画同步</h4>
+        <p>用可灵3.0的智能分镜系统编排多镜头序列，生成15秒超长片段，配合原生音画同步添加角色台词、音效和环境音</p>
+        <span class="tool-tag" style="background:rgba(55,138,221,0.15);color:#5B9DE8;">可灵 3.0 — 智能分镜+音画同步</span>
+      </div>
+    </div>
+    <div class="workflow-step">
+      <div class="step-num">4</div>
+      <div class="step-content">
+        <h4>后期调色与光影重塑</h4>
+        <p>用海螺AI的AI重打光功能进行后期光影调整，模拟专业灯光效果。即梦的4K导出确保最终画质满足大银幕需求</p>
+        <span class="tool-tag" style="background:rgba(29,158,117,0.15);color:#3DBA8A;">海螺 AI — AI重打光</span>
+        <span class="tool-tag" style="background:rgba(127,119,221,0.15);color:#9F97EC;">即梦 AI — 4K导出</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Pro Tips -->
+<div class="section">
+  <h2 class="section-title">专业使用建议</h2>
+  <div class="tip-card">
+    <div class="tip-title">三平台组合策略</div>
+    <div class="tip-body">不要只用一个平台。海螺负责物理真实感场景（人物动作、产品展示），可灵负责多镜头叙事和音画同步（对话场景、动作戏），即梦负责中文创意表达和4K最终输出。三者互补，覆盖AI电影制作全流程。</div>
+  </div>
+  <div class="tip-card">
+    <div class="tip-title">省钱技巧</div>
+    <div class="tip-body">可灵和即梦都支持首月优惠（可灵黄金首月46元，即梦年费659元折合55元/月）。建议先用免费额度测试效果，确认满意后再开通会员。可灵API按量付费适合偶尔使用，月度会员适合高频创作。</div>
+  </div>
+  <div class="tip-card">
+    <div class="tip-title">角色一致性是AI电影的关键</div>
+    <div class="tip-body">AI电影最大的挑战是角色在不同镜头中保持一致。海螺AI的主体参考（一张图锁定角色）+ 可灵3.0的视频角色主体（提取角色特征与音色）是目前最佳组合方案。</div>
+  </div>
+  <div class="tip-card">
+    <div class="tip-title">提示词公式</div>
+    <div class="tip-body">主体 + 场景 + 动作/变化 + 景别 + 运镜 + 光影风格。例如：「古装女子持剑站在樱花树下，花瓣随风飘落，中景，缓慢推进镜头，逆光伦勃朗光效，电影级画面」</div>
+  </div>
+  <div class="tip-card">
+    <div class="tip-title">海螺AI国际版支付注意</div>
+    <div class="tip-body">海螺AI国际版（hailuoai.video）以美元计价，国内信用卡可能被风控拦截。建议使用国内版（hailuoai.com）或通过App Store内购（支持微信/支付宝）。如必须使用国际版，需准备海外信用卡或虚拟信用卡。</div>
+  </div>
+</div>
+
+<!-- Quick Links -->
+<div class="section">
+  <h2 class="section-title">官方入口汇总</h2>
+  <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:16px;">
+    <a href="https://klingai.com/cn/" class="link-btn kling" target="_blank" style="justify-content:center;display:flex;">可灵AI 官网</a>
+    <a href="https://jimeng.jianying.com/" class="link-btn jimeng" target="_blank" style="justify-content:center;display:flex;">即梦AI 官网</a>
+    <a href="https://hailuoai.com/" class="link-btn minimax" target="_blank" style="justify-content:center;display:flex;">海螺AI 官网</a>
+  </div>
+</div>
+
+<div class="footer">
+  <p>AI电影制作工具指南 · 信息整理于 2026年7月 · 价格以各平台官网实时公布为准</p>
+</div>
+
+</div>
+</body>
+</html>

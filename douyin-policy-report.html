@@ -1,0 +1,1205 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>抖音系新政深度分析报告（2026年7月更新版） — 鸿利AI成像</title>
+<style>
+*, *::before, *::after { margin:0; padding:0; box-sizing: border-box; }
+:root {
+  /* Hero — 棕色宇宙高动态 */
+  --hero-bg: #0a0604;
+  --hero-amber: #c8943e;
+  --hero-amber-bright: #e8b755;
+  --hero-gold: #f0c060;
+  --hero-brown: #4a2810;
+  --hero-brown-deep: #2a1408;
+  --hero-blue: #1a3a5c;
+  --hero-cyan: #2dd4bf;
+  --hero-text: #f5ede0;
+  --hero-text-dim: rgba(245,237,224,0.5);
+  /* Content — Apple 清爽 */
+  --apple-bg: #fbfbfd;
+  --apple-card: #ffffff;
+  --apple-text: #1d1d1f;
+  --apple-text-2: #86868b;
+  --apple-text-3: #aeaeb2;
+  --apple-accent: #0071e3;
+  --apple-border: #d2d2d7;
+  --apple-border-light: #f0f0f2;
+  --apple-section-bg: #f5f5f7;
+  --radius: 18px; --radius-sm: 12px;
+  --max-width: 980px; --nav-height: 48px;
+}
+html { scroll-behavior: smooth; -webkit-font-smoothing: antialiased; }
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Helvetica Neue", "PingFang SC", "Noto Sans SC", sans-serif;
+  background: var(--apple-bg); color: var(--apple-text); line-height: 1.6; font-size: 17px; letter-spacing: -0.01em;
+  overflow-x: hidden;
+}
+
+/* ===== Hero Animations ===== */
+@keyframes fadeInUp { from { opacity:0; transform: translateY(40px); } to { opacity:1; transform: translateY(0); } }
+@keyframes fadeInScale { from { opacity:0; transform: scale(0.85); } to { opacity:1; transform: scale(1); } }
+@keyframes cursorBlink { 0%,100% { opacity:1; } 50% { opacity:0; } }
+@keyframes rotateBeam { from { transform: translate(-50%,-50%) rotate(0deg); } to { transform: translate(-50%,-50%) rotate(360deg); } }
+@keyframes orbPulse1 {
+  0%,100% { transform: translate(0,0) scale(1); opacity:0.55; }
+  50% { transform: translate(40px,-30px) scale(1.15); opacity:0.75; }
+}
+@keyframes orbPulse2 {
+  0%,100% { transform: translate(0,0) scale(1); opacity:0.45; }
+  50% { transform: translate(-50px,40px) scale(1.2); opacity:0.65; }
+}
+@keyframes orbPulse3 {
+  0%,100% { transform: translate(0,0) scale(1); opacity:0.3; }
+  50% { transform: translate(30px,-40px) scale(1.1); opacity:0.5; }
+}
+@keyframes strobeWarm {
+  0%, 86%, 100% { opacity: 0; }
+  88% { opacity: 0.5; } 89% { opacity: 0.08; }
+  90% { opacity: 0.45; } 91% { opacity: 0; }
+  93% { opacity: 0; }
+}
+@keyframes strobeCool {
+  0%, 43%, 100% { opacity: 0; }
+  45% { opacity: 0.35; } 46% { opacity: 0.05; }
+  47% { opacity: 0.3; } 48% { opacity: 0; }
+}
+@keyframes starFloat {
+  0%,100% { transform: translateY(0); opacity: 0.6; }
+  50% { transform: translateY(-12px); opacity: 1; }
+}
+@keyframes gridBreath { 0%,100% { opacity: 0.02; } 50% { opacity: 0.06; } }
+@keyframes titleGlow {
+  0% { text-shadow: 0 0 0 transparent; }
+  50% { text-shadow: 0 0 40px rgba(232,183,85,0.3), 0 0 80px rgba(200,148,62,0.1); }
+  100% { text-shadow: 0 0 20px rgba(232,183,85,0.15); }
+}
+@keyframes scanlineHero { 0% { top: -10%; } 100% { top: 110%; } }
+@keyframes titleLetterIn {
+  0% { opacity:0; transform: translateY(80px) scale(1.8); filter: blur(24px); }
+  50% { opacity:1; filter: blur(0); }
+  100% { opacity:1; transform: translateY(0) scale(1); filter: blur(0); }
+}
+@keyframes meterShimmer {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(200%); }
+}
+@keyframes meterGlow {
+  0%,100% { filter: brightness(1); }
+  50% { filter: brightness(1.35); }
+}
+
+/* Scroll reveal */
+.reveal { opacity:0; transform: translateY(32px); transition: opacity 0.8s cubic-bezier(0.16,1,0.3,1), transform 0.8s cubic-bezier(0.16,1,0.3,1); }
+.reveal.visible { opacity:1; transform: translateY(0); }
+.reveal-delay-1 { transition-delay: 0.1s; } .reveal-delay-2 { transition-delay: 0.2s; }
+.reveal-delay-3 { transition-delay: 0.3s; } .reveal-delay-4 { transition-delay: 0.4s; }
+
+/* ===== Navigation ===== */
+nav {
+  position: fixed; top:0; left:0; right:0; z-index: 1000; height: var(--nav-height);
+  background: rgba(10,6,4,0.7); backdrop-filter: saturate(180%) blur(20px);
+  -webkit-backdrop-filter: saturate(180%) blur(20px);
+  border-bottom: 1px solid rgba(255,255,255,0.06);
+  display: flex; align-items: center; justify-content: center; padding: 0 22px;
+  transition: background 0.4s, border-color 0.4s;
+}
+nav.light {
+  background: rgba(255,255,255,0.82);
+  border-bottom: 1px solid var(--apple-border);
+}
+nav ul { display:flex; gap:0; list-style:none; max-width:var(--max-width); width:100%; justify-content:space-between; align-items:stretch; height:100%; }
+nav li { display:flex; align-items:center; justify-content:center; height:100%; }
+nav a {
+  color: rgba(245,237,224,0.55); text-decoration:none; font-size:12px; font-weight:400;
+  transition: color 0.25s, font-size 0.25s, font-weight 0.25s; white-space:nowrap;
+  display: inline-flex; align-items:center; justify-content:center;
+  line-height:1; height:100%; padding:16px 4px 0;
+}
+nav.light a { color: var(--apple-text-2); }
+nav a:hover { color: var(--hero-text); }
+nav.light a:hover { color: var(--apple-text); }
+nav a.nav-active { color: var(--hero-amber-bright); font-weight:600; font-size:14px; }
+nav.light a.nav-active { color: var(--apple-accent); }
+nav .brand a { font-weight:600; font-size:14px; color: var(--hero-text); }
+nav .brand a span { color: var(--hero-amber-bright); }
+nav.light .brand a { color: var(--apple-text); }
+nav.light .brand a span { color: var(--apple-accent); }
+
+/* ===== Hero ===== */
+.hero {
+  position: relative; min-height:100vh; display:flex; align-items:center; justify-content:center;
+  background: var(--hero-bg); overflow:hidden; text-align:center; padding: 120px 22px 100px;
+}
+.hero-beam {
+  position: absolute; top:50%; left:50%; width:200vw; height:200vw; z-index:0;
+  background: conic-gradient(from 0deg, transparent 0deg, rgba(200,148,62,0.06) 20deg, transparent 50deg, transparent 140deg, rgba(26,58,92,0.05) 165deg, transparent 200deg, transparent 300deg, rgba(200,148,62,0.04) 325deg, transparent 360deg);
+  animation: rotateBeam 40s linear infinite; pointer-events:none;
+}
+.hero-orb { position:absolute; border-radius:50%; filter:blur(70px); will-change:transform; pointer-events:none; z-index:0; }
+.hero-orb.o1 { width:55vw; height:55vw; background: radial-gradient(circle, rgba(200,148,62,0.6) 0%, transparent 65%); top:-15%; left:-15%; animation: orbPulse1 16s ease-in-out infinite; }
+.hero-orb.o2 { width:48vw; height:48vw; background: radial-gradient(circle, rgba(74,40,16,0.8) 0%, transparent 65%); bottom:-20%; right:-15%; animation: orbPulse2 20s ease-in-out infinite; }
+.hero-orb.o3 { width:35vw; height:35vw; background: radial-gradient(circle, rgba(26,58,92,0.5) 0%, transparent 65%); top:35%; left:45%; animation: orbPulse3 14s ease-in-out infinite; }
+.hero-grid {
+  position:absolute; inset:0; z-index:1; pointer-events:none;
+  background-image: linear-gradient(rgba(200,148,62,0.025) 1px, transparent 1px), linear-gradient(90deg, rgba(200,148,62,0.025) 1px, transparent 1px);
+  background-size: 80px 80px; animation: gridBreath 8s ease-in-out infinite;
+}
+.hero-scan {
+  position:absolute; left:0; width:100%; height:2px; z-index:2; pointer-events:none;
+  background: linear-gradient(90deg, transparent, rgba(232,183,85,0.12), transparent);
+  animation: scanlineHero 10s linear infinite;
+}
+.hero-stars { position:absolute; inset:0; z-index:1; pointer-events:none; }
+.hero-star { position:absolute; width:2px; height:2px; border-radius:50%; background: var(--hero-amber-bright); animation: starFloat 5s ease-in-out infinite; }
+.hero-strobe-warm { position:absolute; inset:0; z-index:4; pointer-events:none; background: radial-gradient(ellipse at 40% 50%, rgba(232,183,85,0.25), transparent 60%); animation: strobeWarm 7s ease-in-out infinite; mix-blend-mode: screen; }
+.hero-strobe-cool { position:absolute; inset:0; z-index:4; pointer-events:none; background: radial-gradient(ellipse at 60% 50%, rgba(45,212,191,0.15), transparent 60%); animation: strobeCool 7s ease-in-out infinite; mix-blend-mode: screen; }
+.hero-vignette { position:absolute; inset:0; z-index:3; pointer-events:none; background: radial-gradient(ellipse at center, transparent 40%, rgba(10,6,4,0.7) 100%); }
+
+.hero-content { position:relative; z-index:10; max-width:1100px; width:100%; }
+.hero-tag {
+  display:inline-block; font-size: clamp(15px, 1.8vw, 22px); font-weight:500; color:var(--hero-amber-bright);
+  background: rgba(200,148,62,0.1); border:1px solid rgba(200,148,62,0.25);
+  padding:10px 28px; border-radius:980px; margin-bottom:40px; letter-spacing:0.08em;
+  opacity:0; animation: fadeInUp 1s 0.3s cubic-bezier(0.16,1,0.3,1) forwards;
+}
+.hero h1 {
+  font-size: clamp(44px, 10vw, 150px); font-weight:900; letter-spacing:-0.04em; line-height:1.05;
+  margin-bottom:32px;
+}
+.hero h1 .glow-letter {
+  display:inline-block; opacity:0;
+  background: linear-gradient(135deg, #f5ede0 0%, #e8b755 25%, #f0c060 45%, #c8943e 65%, #f5ede0 100%);
+  background-size: 200% auto;
+  -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
+  animation: titleLetterIn 0.9s cubic-bezier(0.16,1,0.3,1) forwards;
+  will-change: transform, opacity, filter;
+}
+.hero-sub-wrap { min-height:90px; display:flex; align-items:center; justify-content:center; margin-bottom:48px; }
+.hero-sub { font-size: clamp(20px, 3vw, 34px); font-weight:400; color:var(--hero-text-dim); max-width:860px; line-height:1.5; }
+.hero-sub .concept {
+  display:inline-block; opacity:0; transform: translateY(20px) scale(0.9);
+  filter: blur(8px);
+  transition: opacity 0.7s cubic-bezier(0.16,1,0.3,1), transform 0.7s cubic-bezier(0.16,1,0.3,1), filter 0.7s cubic-bezier(0.16,1,0.3,1);
+  margin:0 8px;
+}
+.hero-sub .concept.show { opacity:1; transform:translateY(0) scale(1); filter:blur(0); color:var(--hero-text); }
+.hero-sub .concept.show.amber { color:var(--hero-amber-bright); font-weight:500; }
+.hero-sub .cursor { display:inline-block; width:3px; height:1.1em; background:var(--hero-amber-bright); margin-left:4px; vertical-align:text-bottom; animation: cursorBlink 0.8s step-end infinite; opacity:0; box-shadow: 0 0 8px rgba(232,183,85,0.6); }
+.hero-sub .cursor.show { opacity:1; }
+.hero-brand {
+  font-size: clamp(18px, 2.2vw, 28px); color:var(--hero-text-dim);
+  display:flex; align-items:center; justify-content:center; gap:12px;
+  opacity:0; animation: fadeInUp 1s 2s cubic-bezier(0.16,1,0.3,1) forwards;
+}
+.hero-brand strong { color:var(--hero-text); font-weight:600; }
+.hero-brand span { color:var(--hero-amber-bright); }
+
+.hero-fade-bottom { position:absolute; bottom:0; left:0; right:0; height:120px; z-index:5; background: linear-gradient(to bottom, transparent, var(--apple-bg)); pointer-events:none; }
+
+/* ===== Content Sections ===== */
+section { padding:100px 22px; max-width:var(--max-width); margin:0 auto; }
+.section-title {
+  font-size:48px; font-weight:700; letter-spacing:-0.02em;
+  margin-bottom:20px; line-height:1.12; color:var(--apple-text);
+}
+.section-subtitle {
+  font-size:21px; color:var(--apple-text-2); font-weight:400;
+  margin-bottom:52px; max-width:680px;
+}
+h3 { font-size:32px; font-weight:600; letter-spacing:-0.015em; margin-top:60px; margin-bottom:22px; color:var(--apple-text); }
+h3:first-child { margin-top:0; }
+h4 { font-size:22px; font-weight:600; margin-top:40px; margin-bottom:16px; color:var(--apple-text); }
+p { margin-bottom:16px; color:var(--apple-text); }
+ul, ol { margin-bottom:20px; padding-left:24px; }
+li { margin-bottom:8px; color:var(--apple-text-2); line-height:1.65; }
+strong { font-weight:600; color:var(--apple-text); }
+blockquote {
+  border-left:4px solid var(--apple-accent); padding:18px 26px; margin:24px 0;
+  background: var(--apple-section-bg); border-radius:0 var(--radius-sm) var(--radius-sm) 0;
+  font-size:16px; color:var(--apple-text);
+}
+blockquote p { margin-bottom:4px; color:var(--apple-text); }
+
+/* ===== Tables ===== */
+.table-wrap { overflow-x:auto; margin:28px 0; border-radius:var(--radius); border:1px solid var(--apple-border); }
+table { width:100%; border-collapse:collapse; font-size:15px; background:var(--apple-card); }
+thead { background:var(--apple-section-bg); }
+th {
+  padding:14px 18px; text-align:left; font-weight:600; font-size:13px;
+  color:var(--apple-text-2); letter-spacing:0.02em;
+  border-bottom:1px solid var(--apple-border);
+}
+td { padding:14px 18px; border-bottom:1px solid var(--apple-border-light); vertical-align:top; font-size:14px; color:var(--apple-text); }
+tr:last-child td { border-bottom:none; }
+tr:hover { background:var(--apple-section-bg); }
+
+/* Level row highlights */
+tr.s-row { background:rgba(52,199,89,0.06) !important; }
+tr.a-row { background:rgba(0,113,227,0.04) !important; }
+tr.b-row { background:rgba(255,204,0,0.06) !important; }
+tr.c-row { background:rgba(255,59,48,0.04) !important; }
+
+/* ===== Signal Meter ===== */
+.signal {
+  display: inline-block; width: 76px; height: 8px; vertical-align: middle;
+  background: linear-gradient(90deg, rgba(0,0,0,0.03), rgba(0,0,0,0.08));
+  border-radius: 100px; position: relative; overflow: hidden;
+}
+.signal span { display: none; }
+.signal::before {
+  content: ''; position: absolute; left: 0; top: 0; height: 100%;
+  border-radius: 100px; animation: meterGlow 3s ease-in-out infinite;
+}
+.signal::after {
+  content: ''; position: absolute; top: 0; left: 0; height: 100%; width: 40%;
+  border-radius: 100px; opacity: 0; background: linear-gradient(90deg, transparent, rgba(255,255,255,0.5), transparent);
+  animation: meterShimmer 2.5s ease-in-out infinite;
+}
+.signal[data-level="critical"]::before { width: 100%; background: linear-gradient(90deg, #ff6b5b, #ff3b30); box-shadow: 0 0 10px rgba(255,59,48,0.5); }
+.signal[data-level="high"]::before { width: 80%; background: linear-gradient(90deg, #ffb340, #ff9500); box-shadow: 0 0 10px rgba(255,149,0,0.4); }
+.signal[data-level="mid"]::before { width: 60%; background: linear-gradient(90deg, #ffd940, #ffcc00); box-shadow: 0 0 10px rgba(255,204,0,0.4); }
+.signal[data-level="low"]::before { width: 40%; background: linear-gradient(90deg, #5dd876, #34c759); box-shadow: 0 0 10px rgba(52,199,89,0.4); }
+.signal[data-level="minimal"]::before { width: 20%; background: linear-gradient(90deg, #5dd876, #34c759); }
+.signal[data-level="critical"]::after, .signal[data-level="high"]::after, .signal[data-level="mid"]::after, .signal[data-level="low"]::after { opacity: 1; }
+.signal-label {
+  display: inline-block; font-size: 12px; font-weight: 600; margin-left: 10px; vertical-align: middle;
+  padding: 3px 12px; border-radius: 100px; letter-spacing: 0.02em;
+}
+.signal-label.critical { color: #ff3b30; background: rgba(255,59,48,0.08); }
+.signal-label.high { color: #cc7000; background: rgba(255,149,0,0.08); }
+.signal-label.mid { color: #9a7400; background: rgba(255,204,0,0.1); }
+.signal-label.low { color: #1a9e44; background: rgba(52,199,89,0.08); }
+
+/* ===== Badges ===== */
+.badge { display:inline-block; padding:4px 12px; border-radius:6px; font-size:13px; font-weight:700; color:#fff; }
+.badge-s { background: #34c759; }
+.badge-a { background: #0071e3; }
+.badge-b { background: #ff9500; }
+.badge-c { background: #ff3b30; }
+.badge-new { background: #af52de; font-size:11px; padding:2px 8px; margin-left:4px; vertical-align:middle; }
+
+/* ===== Feature Boxes ===== */
+.feature-row { display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:24px; margin:32px 0; }
+.feature-box {
+  background:var(--apple-card); border-radius:var(--radius); padding:28px;
+  border:1px solid var(--apple-border-light); transition: transform 0.3s, box-shadow 0.3s;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+}
+.feature-box:hover { transform:translateY(-2px); box-shadow:0 8px 30px rgba(0,0,0,0.06); }
+.feature-box .icon { width:44px; height:44px; border-radius:12px; display:flex; align-items:center; justify-content:center; font-size:22px; margin-bottom:16px; }
+.feature-box h4 { margin-top:0; font-size:18px; color:var(--apple-text); }
+.feature-box p { font-size:15px; color:var(--apple-text-2); margin-bottom:0; }
+
+/* ===== Platform Cards ===== */
+.platform-card {
+  background:var(--apple-card); border-radius:var(--radius); padding:28px 32px;
+  border:1px solid var(--apple-border-light); margin-bottom:16px; transition: box-shadow 0.2s;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+}
+.platform-card:hover { box-shadow:0 4px 20px rgba(0,0,0,0.06); }
+.platform-card h4 { margin-top:0; display:flex; align-items:center; justify-content:space-between; color:var(--apple-text); }
+.platform-card .meta-badge { font-size:13px; color:var(--apple-text-2); font-weight:400; }
+.platform-card dl { display:grid; grid-template-columns:110px 1fr; gap:8px 16px; font-size:15px; margin-top:12px; }
+.platform-card dt { color:var(--apple-text-2); font-weight:500; }
+.platform-card dd { color:var(--apple-text); }
+
+/* ===== Stage Cards ===== */
+.stage-card {
+  background:var(--apple-card); border-radius:var(--radius);
+  border:1px solid var(--apple-border-light); margin-bottom:32px; overflow:hidden;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+}
+.stage-header { background:var(--apple-section-bg); padding:24px 32px; border-bottom:1px solid var(--apple-border-light); }
+.stage-header h4 { margin:0; font-size:22px; }
+.stage-header .stage-subtitle { font-size:14px; color:var(--apple-text-2); margin-top:4px; }
+.stage-body { padding:28px 32px; }
+
+/* ===== Compliance Cards ===== */
+.compliance-card {
+  background:var(--apple-card); border-radius:var(--radius);
+  border:1px solid var(--apple-border-light); margin-bottom:20px; overflow:hidden;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+}
+.compliance-header { padding:22px 28px; border-bottom:1px solid var(--apple-border-light); display:flex; align-items:center; gap:16px; }
+.compliance-header .comp-num {
+  width:38px; height:38px; border-radius:50%;
+  background: var(--apple-section-bg); color: var(--apple-accent);
+  display:flex; align-items:center; justify-content:center;
+  font-weight:700; font-size:16px; flex-shrink:0;
+}
+.compliance-header h4 { margin:0; font-size:18px; color:var(--apple-text); }
+.compliance-header .comp-meter { margin-left:auto; display:flex; align-items:center; gap:8px; }
+.compliance-body { padding:22px 28px; font-size:15px; }
+.compliance-body p { font-size:15px; margin-bottom:10px; color:var(--apple-text); }
+.compliance-body .comp-label {
+  font-size:13px; font-weight:600; color:var(--apple-text-2);
+  letter-spacing:0.03em; margin-top:16px; margin-bottom:6px;
+}
+.compliance-body .comp-label:first-child { margin-top:0; }
+
+/* ===== Highlight Banner ===== */
+.highlight-banner {
+  background: linear-gradient(135deg, rgba(0,113,227,0.06) 0%, rgba(0,113,227,0.02) 100%);
+  border:1px solid rgba(0,113,227,0.12);
+  border-radius:var(--radius); padding:36px 40px; margin:32px 0;
+}
+.highlight-banner h3 { color:var(--apple-text); margin-top:0; }
+.highlight-banner p { color:var(--apple-text-2); }
+.highlight-banner strong { color:var(--apple-text); }
+
+/* ===== Phase Timeline ===== */
+.phase-timeline { margin:32px 0; }
+.phase-item { display:flex; gap:24px; margin-bottom:32px; }
+.phase-marker {
+  flex-shrink:0; width:48px; height:48px; border-radius:50%;
+  background:var(--apple-accent); color:#fff;
+  display:flex; align-items:center; justify-content:center;
+  font-weight:700; font-size:18px;
+}
+.phase-content { flex:1; }
+.phase-content h4 { margin-top:0; margin-bottom:8px; font-size:20px; }
+.phase-content .phase-date { font-size:14px; color:var(--apple-text-2); margin-bottom:12px; }
+
+/* ===== Risk & Stats badges ===== */
+.stat-row { display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:16px; margin:24px 0; }
+.stat-card {
+  background:var(--apple-card); border-radius:var(--radius-sm); padding:24px;
+  border:1px solid var(--apple-border-light); text-align:center;
+}
+.stat-card .stat-num { font-size:36px; font-weight:700; color:var(--apple-accent); margin-bottom:4px; }
+.stat-card .stat-label { font-size:13px; color:var(--apple-text-2); }
+
+.divider { height:1px; background:var(--apple-border-light); margin:60px 0; border:none; }
+
+/* ===== Footer ===== */
+footer {
+  text-align:center; padding:60px 22px; background:var(--apple-section-bg);
+  border-top:1px solid var(--apple-border); font-size:14px; color:var(--apple-text-2);
+}
+.footer-brand { font-size:20px; font-weight:600; color:var(--apple-text); margin-bottom:16px; }
+.footer-brand span { color:var(--apple-accent); }
+footer p { margin-bottom:8px; color:var(--apple-text-2); }
+.copyright { margin-top:24px; font-size:13px; color:var(--apple-text-3); }
+
+/* ===== Responsive ===== */
+@media (max-width:768px) {
+  .hero h1 { font-size: clamp(36px, 12vw, 56px); }
+  .hero-sub { font-size: clamp(16px, 3.5vw, 22px); }
+  .hero-tag { font-size: 14px; }
+  .hero-brand { font-size: 16px; }
+  .section-title { font-size:32px; }
+  section { padding:70px 18px; }
+  nav ul { overflow-x:auto; gap:14px; justify-content:flex-start; }
+  nav a { font-size:11px; }
+  .feature-row { grid-template-columns:1fr; }
+  .platform-card dl { grid-template-columns:1fr; }
+  .phase-item { flex-direction:column; gap:12px; }
+  .compliance-header { flex-direction:column; align-items:flex-start; gap:8px; }
+  .compliance-header .comp-meter { margin-left:0; }
+  .stat-row { grid-template-columns:1fr 1fr; }
+}
+</style>
+</head>
+<body>
+
+<!-- ===== Navigation ===== -->
+<nav id="mainNav">
+  <ul>
+    <li class="brand"><a href="#top">鸿利<span>AI成像</span></a></li>
+    <li><a href="#summary">核心发现</a></li>
+    <li><a href="#tiers">四级分级</a></li>
+    <li><a href="#redline">红线规范</a></li>
+    <li><a href="#review">差异化审核</a></li>
+    <li><a href="#creation">创作规范</a></li>
+    <li><a href="#platforms">平台对比</a></li>
+    <li><a href="#gov">广电新规</a></li>
+    <li><a href="#strategy">战略建议</a></li>
+    <li><a href="#risk">风险速查</a></li>
+  </ul>
+</nav>
+
+<!-- ===== Hero ===== -->
+<div class="hero" id="top">
+  <div class="hero-beam"></div>
+  <div class="hero-orb o1"></div>
+  <div class="hero-orb o2"></div>
+  <div class="hero-orb o3"></div>
+  <div class="hero-grid"></div>
+  <div class="hero-scan"></div>
+  <div class="hero-stars" id="heroStars"></div>
+  <div class="hero-strobe-warm"></div>
+  <div class="hero-strobe-cool"></div>
+  <div class="hero-vignette"></div>
+  <div class="hero-fade-bottom"></div>
+
+  <div class="hero-content">
+    <div class="hero-tag">2026年7月 · 最新评估 · 鸿利AI成像</div>
+    <h1 id="heroTitle"></h1>
+    <div class="hero-sub-wrap">
+      <div class="hero-sub" id="heroSub"></div>
+    </div>
+    <div class="hero-brand">
+      出品方 <strong>鸿利<span>AI成像</span></strong> · Hongli AI Imaging
+    </div>
+  </div>
+</div>
+
+<!-- ===== Section 1: 执行摘要 ===== -->
+<section id="summary">
+  <h2 class="section-title reveal">执行摘要与核心发现</h2>
+  <p class="section-subtitle reveal reveal-delay-1">基于2026年5月抖音系新政 + 2026年6-7月广电总局最新法规 + 四大平台横向对比的全景深度分析。</p>
+
+  <blockquote class="reveal">
+    <p><strong>核心结论：选题决定生死，而非内容质量。</strong>同一矛盾情节在S级题材可正常过审，B/C级直接下架。2026年7月广电总局AI微短剧分类分层标准正式实施后，行业进入"真人精品化 + AI规范化" 双轨制时代。</p>
+  </blockquote>
+
+  <h3 class="reveal">六大核心发现</h3>
+  <div class="feature-row">
+    <div class="feature-box reveal">
+      <div class="icon" style="background:rgba(52,199,89,0.08);">🥇</div>
+      <h4>S级题材是爆款最优赛道</h4>
+      <p>保底100万播放量，审核尺度最宽松，现实矛盾可正常表现。这是唯一允许"真实冲突"存在的级别。</p>
+    </div>
+    <div class="feature-box reveal reveal-delay-1">
+      <div class="icon" style="background:rgba(255,149,0,0.08);">⚖️</div>
+      <h4>差异化审核是最大变量</h4>
+      <p>同一情节在不同级别题材中命运截然不同，选题比质量更重要。S级可过审，B/C级直接下架。</p>
+    </div>
+    <div class="feature-box reveal reveal-delay-2">
+      <div class="icon" style="background:rgba(255,59,48,0.08);">🚫</div>
+      <h4>三层红线体系无死角覆盖</h4>
+      <p>绝对禁止（触碰下架）、隐性零容忍（无申诉）、八大封禁（直接封），从关键词到叙事结构全覆盖。</p>
+    </div>
+    <div class="feature-box reveal">
+      <div class="icon" style="background:rgba(0,113,227,0.08);">📐</div>
+      <h4>创作框架被完全标准化</h4>
+      <p>普通主角+轻微缺陷+现实困境+正向奋斗+圆满结局，女性必须独立。网文爽剧模式被封杀。</p>
+    </div>
+    <div class="feature-box reveal reveal-delay-1">
+      <div class="icon" style="background:rgba(175,82,222,0.08);">🤖</div>
+      <h4>AI短剧进入"严管时代" <span class="badge badge-new">NEW</span></h4>
+      <p>2026年Q1 AI短剧占比超95%，过审率仅30%。广电总局7月1日实施AI微短剧专项分类分层标准，平台卡AI保真人。</p>
+    </div>
+    <div class="feature-box reveal reveal-delay-2">
+      <div class="icon" style="background:rgba(0,199,190,0.08);">📊</div>
+      <h4>平台策略差异显著 <span class="badge badge-new">NEW</span></h4>
+      <p>抖音走"题材分级+审核差异化"路线（15亿保底+80%分成），快手走"重资产投资+全链路运营"，淘宝走"电商联动+高分成"。</p>
+    </div>
+  </div>
+
+  <div class="highlight-banner reveal">
+    <h3>2026年关键时间线</h3>
+    <p><strong>1月</strong> — 广电总局真人微短剧分类分层新规实施（门槛提至300万/100万）&nbsp;|&nbsp;
+    <strong>5月</strong> — 抖音系首届短剧产业大会：15亿真人保底 + 分成80%&nbsp;|&nbsp;
+    <strong>6月</strong> — 抖音创新题材奖升级（新增B级+九大方向）&nbsp;|&nbsp;
+    <strong>6月24日</strong> — 广电总局《微短剧发展管理办法》征求意见&nbsp;|&nbsp;
+    <strong>7月1日</strong> — AI微短剧分类分层标准正式实施</p>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- ===== Section 2: 四级扶持分级 ===== -->
+<section id="tiers">
+  <h2 class="section-title reveal">四级扶持分级体系详解</h2>
+  <p class="section-subtitle reveal reveal-delay-1">新政将短剧题材划分为S/A/B/C四个扶持等级，本质上是"价值观导向的流量分配机制"。2026年6月新增创新题材B级激励。</p>
+
+  <!-- S级 -->
+  <div class="platform-card reveal">
+    <h4><span class="badge badge-s">S级</span> 最高扶持 — 保底100万播放量 <span class="meta-badge">审核最宽松</span></h4>
+    <dl>
+      <dt>题材范围</dt><dd>乡村振兴、非遗文化、现实主义、爱国主义、文旅融合</dd>
+      <dt>流量权益</dt><dd>保底100万+播放量，平台主动推荐加权，享受最高级别流量池</dd>
+      <dt>创作空间</dt><dd>主角为普通民众，可设置邻里纠纷、创业受挫等适度现实矛盾，结局需正向解决。唯一允许"真实冲突"存在的级别</dd>
+      <dt>审核尺度</dt><dd><span class="signal" data-level="low"><span></span><span></span><span></span><span></span><span></span></span><span class="signal-label low">最宽松</span></dd>
+    </dl>
+  </div>
+
+  <!-- A级 -->
+  <div class="platform-card reveal">
+    <h4><span class="badge badge-a">A级</span> 重点扶持 — 最高可达千万播放 <span class="meta-badge">需主动申报</span></h4>
+    <dl>
+      <dt>题材范围</dt><dd>精品古风种田/武侠权谋、年代创业、80/90年代怀旧、无血腥悬疑推理、都市轻喜、架空科幻</dd>
+      <dt>流量权益</dt><dd>优质作品最高千万播放，需创作者主动申报；A级创新题材可获千万级流量扶持</dd>
+      <dt>创作空间</dt><dd>可少量营造紧张氛围，禁止过度黑暗；年代人物突出吃苦耐劳，悬疑仅限盗窃、诈骗轻度案件</dd>
+      <dt>审核尺度</dt><dd><span class="signal" data-level="mid"><span></span><span></span><span></span><span></span><span></span></span><span class="signal-label mid">中等</span></dd>
+    </dl>
+  </div>
+
+  <!-- B级 -->
+  <div class="platform-card reveal">
+    <h4><span class="badge badge-b">B级</span> 常规扶持 — 上限100万播放 <span class="meta-badge">审核严苛 <span class="badge badge-new">含新B级激励</span></span></h4>
+    <dl>
+      <dt>题材范围</dt><dd>古装纯甜言情、无早恋青春校园、萌宠拟人、历史科普、体育竞技</dd>
+      <dt>流量权益</dt><dd>自然流量上限100万，难以出圈。2026年6月新增创新题材B级成片激励：20-30万启动金+2万剧本保底</dd>
+      <dt>创作空间</dt><dd>全程基调治愈正向，无负面画面、反派、误会、虐恋情节。被严格管控的级别，只能做纯甜治愈内容</dd>
+      <dt>审核尺度</dt><dd><span class="signal" data-level="high"><span></span><span></span><span></span><span></span><span></span></span><span class="signal-label high">严苛</span></dd>
+    </dl>
+  </div>
+
+  <!-- C级 -->
+  <div class="platform-card reveal">
+    <h4><span class="badge badge-c">C级</span> 基础扶持（不建议主力创作） <span class="meta-badge">几乎被劝退</span></h4>
+    <dl>
+      <dt>题材范围</dt><dd>成长系统流、穿书改悲剧、美食、动物、职场日常</dd>
+      <dt>流量权益</dt><dd>基础底层流量池，流量层级最低；审核标准同B级严格</dd>
+      <dt>硬性约束</dt><dd>系统不得直接发放资金、主角无超能力；穿书禁止攻略异性；主角全部依靠自身努力获得成果</dd>
+      <dt>审核尺度</dt><dd><span class="signal" data-level="critical"><span></span><span></span><span></span><span></span><span></span></span><span class="signal-label critical">极严苛</span></dd>
+    </dl>
+  </div>
+
+  <h3 class="reveal">抖音创新题材奖升级（2026年5月28日） <span class="badge badge-new">重点更新</span></h3>
+  <div class="table-wrap reveal">
+    <table>
+      <thead><tr><th>评级</th><th>激励类型</th><th>激励金额</th><th>核心条件</th></tr></thead>
+      <tbody>
+        <tr class="s-row"><td><strong>超头部</strong></td><td>S级独家首发成片</td><td>50-400万启动资金</td><td>独家首发+S级题材评级+平台质量验收</td></tr>
+        <tr class="s-row"><td><strong>S级</strong></td><td>头部剧激励</td><td>单部最高150万</td><td>高质量头部作品，冲击标杆</td></tr>
+        <tr class="a-row"><td><strong>A+级</strong></td><td>A+级创新成片</td><td>千万级流量+分成加权</td><td>需主动申报+质量达标</td></tr>
+        <tr class="a-row"><td><strong>A级</strong></td><td>A级创新题材</td><td>百万级流量扶持</td><td>符合创新方向+制作精良</td></tr>
+        <tr class="b-row"><td><strong>B级 <span class="badge badge-new">新增</span></strong></td><td>创新B级成片</td><td>20-30万项目启动金</td><td>未上线的创新B级成片</td></tr>
+        <tr class="b-row"><td><strong>B级剧本 <span class="badge badge-new">新增</span></strong></td><td>创新B级剧本</td><td>2万保底金</td><td>未投产的创新B级剧本</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h4 class="reveal">九大创新创作方向（2026年6月发布）</h4>
+  <div class="feature-row">
+    <div class="feature-box reveal"><div class="icon" style="background:rgba(0,113,227,0.08);">💼</div><h4>职业众生相</h4><p>古代职人、当代冷门职业、高压决策行业</p></div>
+    <div class="feature-box reveal"><div class="icon" style="background:rgba(255,149,0,0.08);">🏘️</div><h4>地域文化</h4><p>县域叙事、城市空间、地域特色场景</p></div>
+    <div class="feature-box reveal"><div class="icon" style="background:rgba(175,82,222,0.08);">🔍</div><h4>悬疑推理</h4><p>社会派悬疑、密室推理、纪实改编、解谜互动</p></div>
+    <div class="feature-box reveal"><div class="icon" style="background:rgba(255,59,48,0.08);">💔</div><h4>情感叙事</h4><p>人与自然/宠物、遗憾美学、文艺感受</p></div>
+    <div class="feature-box reveal"><div class="icon" style="background:rgba(52,199,89,0.08);">👻</div><h4>志怪灵异</h4><p>志怪新编、神话解构、西方诸神（需注意红线边界）</p></div>
+    <div class="feature-box reveal"><div class="icon" style="background:rgba(0,199,190,0.08);">🎬</div><h4>创新形态</h4><p>单元剧、情景喜剧、伪纪录片</p></div>
+    <div class="feature-box reveal"><div class="icon" style="background:rgba(255,204,0,0.08);">🏛️</div><h4>文化传承</h4><p>历史切片、民俗仪式、古典文化、传统技艺</p></div>
+    <div class="feature-box reveal"><div class="icon" style="background:rgba(0,113,227,0.08);">🎮</div><h4>游戏剧情</h4><p>无限流、时空循环、解谜互动、网游衍生</p></div>
+    <div class="feature-box reveal"><div class="icon" style="background:rgba(255,149,0,0.08);">📰</div><h4>社会纪实</h4><p>时代痛感、道德困境、社会实验</p></div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- ===== Section 3: 分级对比矩阵 ===== -->
+<section id="matrix">
+  <h2 class="section-title reveal">四级扶持分级对比矩阵</h2>
+  <p class="section-subtitle reveal reveal-delay-1">S/A/B/C四级在流量权益、审核尺度、创作自由度、AI剧准入等维度的全景对比。</p>
+
+  <div class="table-wrap reveal">
+    <table>
+      <thead><tr><th>维度</th><th><span class="badge badge-s">S级</span></th><th><span class="badge badge-a">A级</span></th><th><span class="badge badge-b">B级</span></th><th><span class="badge badge-c">C级</span></th></tr></thead>
+      <tbody>
+        <tr><td><strong>流量权益</strong></td><td>保底100万+，平台推荐加权</td><td>最高千万，需主动申报</td><td>上限100万，自然流量</td><td>底层流量池，层级最低</td></tr>
+        <tr><td><strong>审核尺度</strong></td><td><span class="signal" data-level="low"><span></span><span></span><span></span><span></span><span></span></span><span class="signal-label low">最宽松</span></td><td><span class="signal" data-level="mid"><span></span><span></span><span></span><span></span><span></span></span><span class="signal-label mid">中等</span></td><td><span class="signal" data-level="high"><span></span><span></span><span></span><span></span><span></span></span><span class="signal-label high">严苛</span></td><td><span class="signal" data-level="critical"><span></span><span></span><span></span><span></span><span></span></span><span class="signal-label critical">极严苛</span></td></tr>
+        <tr><td><strong>核心题材</strong></td><td>乡村振兴/非遗/现实/爱国/文旅</td><td>古风/武侠/年代/悬疑/科幻</td><td>纯甜/校园/萌宠/体育</td><td>系统流/穿书/美食/职场</td></tr>
+        <tr><td><strong>矛盾冲突</strong></td><td>允许适度真实矛盾</td><td>少量紧张氛围，禁黑暗</td><td>禁止任何负面情节</td><td>禁止任何负面情节</td></tr>
+        <tr><td><strong>反派设置</strong></td><td>允许，需悔过转变</td><td>少量允许，需克制</td><td>完全禁止</td><td>完全禁止</td></tr>
+        <tr><td><strong>女性角色</strong></td><td>独立自主+正向成长</td><td>独立自主+正向成长</td><td>独立自主+正向成长</td><td>独立自主+正向成长</td></tr>
+        <tr><td><strong>金手指/超能力</strong></td><td>禁止</td><td>禁止</td><td>禁止</td><td>禁止</td></tr>
+        <tr><td><strong>结局要求</strong></td><td>正向圆满</td><td>正向圆满</td><td>正向圆满</td><td>正向圆满</td></tr>
+        <tr><td><strong>AI剧准入</strong></td><td>✅ 可准入（需标识）</td><td>✅ 可准入（需标识）</td><td>⚠ 审核极严</td><td>⚠ 审核极严</td></tr>
+        <tr><td><strong>爆款潜力</strong></td><td>最高</td><td>高</td><td>低</td><td>极低</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="highlight-banner reveal">
+    <h3>战略要点</h3>
+    <p><strong>S级题材流量兜底+审核宽松=爆款最优赛道</strong>；A级需主动申报但上限高；B/C级天花板极低+审核严苛，仅用于账号填充。2026年6月新增B级创新激励后，<strong>B级剧本创作者（含独立编剧、院校师生）首次获得最低门槛资金支持</strong>，是新人入局的最佳通道。</p>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- ===== Section 4: 三层红线 ===== -->
+<section id="redline">
+  <h2 class="section-title reveal">三层内容红线处罚规范</h2>
+  <p class="section-subtitle reveal reveal-delay-1">从绝对禁止关键词到隐形叙事管控，平台对内容的全方位审查体系。新增AI短剧专项红线。</p>
+
+  <div class="compliance-card reveal">
+    <div class="compliance-header">
+      <div class="comp-num" style="background:rgba(255,59,48,0.1);color:#ff3b30;">1</div>
+      <h4>第一层：绝对禁止题材（触碰即下架+账号处罚）</h4>
+      <div class="comp-meter">
+        <span class="signal" data-level="critical"><span></span><span></span><span></span><span></span><span></span></span>
+        <span class="signal-label critical">最严重</span>
+      </div>
+    </div>
+    <div class="compliance-body">
+      <div class="comp-label">八大禁止类别</div>
+      <p><strong>灵异邪祟</strong>（冥婚/僵尸/鬼怪/法术）· <strong>极端复仇</strong>（恶意作恶/以暴制暴）· <strong>拜金神豪</strong>（刻意炫富/私人飞机/一个亿）·
+      <strong>霸总虐恋</strong>（强制恋爱/情感PUA）· <strong>萌宝工具化</strong>（萌宝成人化）· <strong>现代修真</strong>（修仙/修真/超自然）·
+      <strong>历史虚无</strong>（歪曲历史/篡改史实）· <strong>低俗擦边</strong>（性暗示/暴露着装）</p>
+      <div class="comp-label">处罚机制</div>
+      <p>触碰即下架+账号处罚，严重者永久封禁。无申诉通道，无整改机会。AI短剧同样适用，且AI生成的内容若涉及以上题材，平台可直接追溯下架所有关联作品。</p>
+    </div>
+  </div>
+
+  <div class="compliance-card reveal">
+    <div class="compliance-header">
+      <div class="comp-num" style="background:rgba(255,149,0,0.1);color:#ff9500;">2</div>
+      <h4>第二层：隐性零容忍红线（违规无申诉通道）</h4>
+      <div class="comp-meter">
+        <span class="signal" data-level="high"><span></span><span></span><span></span><span></span><span></span></span>
+        <span class="signal-label high">高危</span>
+      </div>
+    </div>
+    <div class="compliance-body">
+      <div class="comp-label">⚠ 最危险的雷区</div>
+      <p>隐性零容忍不像绝对禁止那样有明确关键词，而是从<strong>叙事结构和情绪机制层面</strong>进行管控。创作者可能根本不知道自己踩线了。</p>
+      <div class="comp-label">四条隐性红线</div>
+      <p>1. <strong>刻意爽点碾压</strong>：利用身份差距制造爽感的叙事模式 → 实质上封杀传统网文爽剧核心<br>
+      2. <strong>强行身份反转</strong>：突然揭示隐藏身份/财富的打脸模式<br>
+      3. <strong>刻意情绪操控</strong>：为制造情绪波动而刻意设计的虐心情节<br>
+      4. <strong>未成年人出演成人剧情</strong>：未成年人出演恋爱/暴力/成人情境</p>
+    </div>
+  </div>
+
+  <div class="compliance-card reveal">
+    <div class="compliance-header">
+      <div class="comp-num" style="background:rgba(255,204,0,0.1);color:#9a7400;">3</div>
+      <h4>第三层：八大硬性封禁红线（直接封禁处理）</h4>
+      <div class="comp-meter">
+        <span class="signal" data-level="mid"><span></span><span></span><span></span><span></span><span></span></span>
+        <span class="signal-label mid">封禁</span>
+      </div>
+    </div>
+    <div class="compliance-body">
+      <div class="comp-label">封禁范围</div>
+      <p>价值观扭曲、色情低俗、封建迷信、观感不适、素材侵权（含AI换脸洗稿）、丑化未成年人、违背公序良俗、危害国家安全</p>
+      <div class="comp-label">细化行为</div>
+      <p>家暴出轨、多角恋情、暴露着装、性暗示、鬼神法术、血腥猎奇、恐怖画面、AI换脸侵权、未成年早恋吸烟、宣扬黑帮等</p>
+      <div class="comp-label"><span class="badge badge-new">2026年7月新增</span> AI短剧专项红线</div>
+      <p>1. AI生成内容须在<strong>每集明显位置</strong>添加提示标识（《管理办法》征求意见稿明确要求）<br>
+      2. 使用AI技术生成涉及<strong>特殊题材</strong>（政治/军事/外交等9类）的微短剧，按照"重点微短剧"管理，须取得发行许可证<br>
+      3. AI生成内容不得<strong>模仿特定真人形象</strong>进行商业变现（肖像权+不正当竞争风险）<br>
+      4. 低质AI漫剧累计<strong>下架超7万部</strong>，新剧过审率仅30%，红果平台过稿率更跌至7.5%</p>
+    </div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- ===== Section 5: 差异化审核 ===== -->
+<section id="review">
+  <h2 class="section-title reveal">差异化审核尺度 — 新政最大变量</h2>
+  <p class="section-subtitle reveal reveal-delay-1">同一矛盾情节在不同级别题材中命运截然不同。选题级别决定了创作自由度上限。</p>
+
+  <blockquote class="reveal">
+    <p><strong>核心逻辑：</strong>同一矛盾情节，S级题材可正常过审，A级小幅冲突可放行，B/C级直接判定下架。差异化审核不是"松或严"的二元选择，而是<strong>题材级别决定的创作自由度光谱</strong>。</p>
+  </blockquote>
+
+  <h3 class="reveal">情节审核命运对比表</h3>
+  <div class="table-wrap reveal">
+    <table>
+      <thead><tr><th>情节类型</th><th>S级</th><th>A级</th><th>B级</th><th>C级</th></tr></thead>
+      <tbody>
+        <tr class="s-row"><td><strong>邻里纠纷</strong></td><td>✅ 正常过审</td><td>✅ 小幅放行</td><td>❌ 直接下架</td><td>❌ 直接下架</td></tr>
+        <tr class="s-row"><td><strong>创业受挫</strong></td><td>✅ 正常过审</td><td>✅ 克制放行</td><td>❌ 直接下架</td><td>❌ 直接下架</td></tr>
+        <tr class="a-row"><td><strong>小偷诈骗</strong></td><td>✅ 正常过审</td><td>✅ 轻度允许</td><td>❌ 直接下架</td><td>❌ 直接下架</td></tr>
+        <tr class="a-row"><td><strong>误会冲突</strong></td><td>✅ 正常过审</td><td>✅ 允许</td><td>❌ 禁止</td><td>❌ 禁止</td></tr>
+        <tr class="b-row"><td><strong>反派出现</strong></td><td>✅ 允许(悔过)</td><td>⚠ 少量允许</td><td>❌ 禁止</td><td>❌ 禁止</td></tr>
+        <tr class="c-row"><td><strong>情感虐恋</strong></td><td>❌ 禁虐恋</td><td>❌ 禁虐恋</td><td>❌ 禁止</td><td>❌ 禁止</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 class="reveal">真人剧 vs AI剧审核差异对比 <span class="badge badge-new">新增</span></h3>
+  <div class="table-wrap reveal">
+    <table>
+      <thead><tr><th>审核维度</th><th>真人短剧</th><th>AI短剧/漫剧</th><th>差异说明</th></tr></thead>
+      <tbody>
+        <tr><td><strong>过审率</strong></td><td>较高（边际可商议）</td><td>仅30%（红果7.5%）</td><td>平台刻意卡AI保真人</td></tr>
+        <tr><td><strong>审核标准</strong></td><td>四级差异化审核</td><td>与真人剧同级标准+AI专项</td><td>AI额外增加标识义务+技术审核</td></tr>
+        <tr><td><strong>下架风险</strong></td><td>单集下架或限流</td><td>累计下架7万部，关联追溯</td><td>AI批量生产导致关联下架风险更高</td></tr>
+        <tr><td><strong>版权审核</strong></td><td>常规版权核查</td><td>AI换脸/洗稿专项核查</td><td>AI版权侵权更难追溯和归责</td></tr>
+        <tr><td><strong>重点监管</strong></td><td>备案号+许可证</td><td>备案号+许可证+AI标识+素材来源</td><td>2026年7月起AI微短剧新增多项条件</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="highlight-banner reveal">
+    <h3>差异化审核的战略意义</h3>
+    <p>这意味着<strong>创作团队需要在剧本阶段就确定题材级别</strong>，而非拍摄完成后再申报。题材级别不仅影响流量分配，更决定了整个创作的自由度边界。在同级审核标准下，<strong>AI剧相比真人剧面临更严格的专项审核</strong>，特别是版权溯源和内容标识两个维度。</p>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- ===== Section 6: 创作规范 ===== -->
+<section id="creation">
+  <h2 class="section-title reveal">创作硬性规范细则</h2>
+  <p class="section-subtitle reveal reveal-delay-1">从人物设定到剧情结构，从台词画面到AI生成标识，新政对短剧创作建立了全方位标准化框架。</p>
+
+  <div class="stage-card reveal">
+    <div class="stage-header"><h4>人物设定规范</h4></div>
+    <div class="stage-body">
+      <p>主角为带小缺点的普通善良人，依靠自我成长脱困。禁用完美人设、无敌金手指、隐藏顶配身世。<strong>女性人设必须独立自主</strong>，禁止依附男性、为爱放弃事业。反派不能彻底邪恶，需设置悔过转变情节。</p>
+      <div class="highlight-banner" style="border-color:rgba(255,59,48,0.15);background:linear-gradient(135deg,rgba(255,59,48,0.05) 0%,rgba(255,59,48,0.01) 100%);">
+        <p style="margin-bottom:0;"><strong>⚠ 关键变化：</strong>2026年6月《管理办法》征求意见稿进一步要求，涉及政治、军事、外交、国家安全、统战、民族、宗教、司法、公安等特殊题材的人物设定，需提前备案公示，拍摄前取得许可。AI生成角色不得模仿特定真人形象。</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="stage-card reveal">
+    <div class="stage-header"><h4>剧情结构规范</h4></div>
+    <div class="stage-body">
+      <p>固定线性成长叙事，由弱变强。禁止强行反转打脸、以暴制暴。矛盾仅能通过沟通、法律渠道解决。<strong>结局强制正向圆满</strong>，禁用悲剧结局、开放式结局、烂尾收尾。</p>
+      <p>2026年6月起，单集时长超过<strong>3分钟</strong>将无法上传。竖屏真人短剧总时长≥60分钟，单集1-2分钟为标准格式。</p>
+    </div>
+  </div>
+
+  <div class="stage-card reveal">
+    <div class="stage-header"><h4>台词、画面与AI标识规范 <span class="badge badge-new">含新增</span></h4></div>
+    <div class="stage-body">
+      <p><strong>台词禁忌：</strong>剔除脏话、金钱至上话术。禁用"一个亿""私人飞机"等大额炫富表述。</p>
+      <p><strong>画面禁忌：</strong>删减奢侈品、豪车豪宅、烟酒、赌博镜头。纹身、夸张染发、怪异妆容画面全部修改删除。</p>
+      <p><strong>AI生成标识（2026年7月新增强制要求）：</strong>使用AI技术生成、制作的微短剧，须在<strong>每集明显位置</strong>添加提示标识。播出单位不得使用诱导用户沉迷、过度消费的算法模型。</p>
+    </div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- ===== Section 7: 平台对比 ===== -->
+<section id="platforms">
+  <h2 class="section-title reveal">四大平台短剧扶持政策横向对比</h2>
+  <p class="section-subtitle reveal reveal-delay-1">2026年4-6月，抖音、快手、优酷、淘宝四大平台密集发布短剧新政。结合最新数据全面更新。</p>
+
+  <h3 class="reveal">核心维度对比</h3>
+  <div class="table-wrap reveal">
+    <table>
+      <thead><tr><th>维度</th><th>抖音系（抖音+红果）</th><th>快手</th><th>优酷</th><th>淘宝</th></tr></thead>
+      <tbody>
+        <tr><td><strong>资金策略</strong></td><td>15亿保底+2亿创新专项</td><td>8亿分账+2亿精品现金</td><td>月度阶梯奖金</td><td>分级保底+高分成</td></tr>
+        <tr><td><strong>分成比例</strong></td><td>70%→80%（5月上调）</td><td>GMV共享分账模式</td><td>热力值阶梯结算</td><td>最高15元/千次播放</td></tr>
+        <tr><td><strong>头部激励</strong></td><td>单部最高150万+续作20%</td><td>S级70万全资+1亿流量</td><td>月热力值≥1万奖10万</td><td>独家精品最高50万保底</td></tr>
+        <tr><td><strong>流量扶持</strong></td><td>题材分级流量分配</td><td>超10亿级别专属流量池</td><td>热力值阶梯曝光</td><td>电商联动流量</td></tr>
+        <tr><td><strong>审核导向</strong></td><td>四级差异化审核（最复杂）</td><td>常规审核+质量门槛</td><td>常规审核</td><td>常规审核+电商合规</td></tr>
+        <tr><td><strong>AI剧策略</strong></td><td>沿用真人规则+专项治理</td><td>纳入核心赛道，S级200万</td><td>沿用真人规则</td><td>专属AI百万激励计划</td></tr>
+        <tr><td><strong>独特优势</strong></td><td>审核差异化最大+分成最高</td><td>AI剧投资力度最大</td><td>按月结算，现金流最稳</td><td>电商联动+分成最灵活</td></tr>
+        <tr><td><strong>中小团队</strong></td><td>B级激励20-30万（利好）</td><td>部分取消保底机制</td><td>门槛低，可持续</td><td>非独家5000-5万保底</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 class="reveal">快手扶持分级（2026年4月更新）</h3>
+  <div class="table-wrap reveal">
+    <table>
+      <thead><tr><th>级别</th><th>真人剧投资</th><th>AI/漫剧投资</th><th>流量扶持</th><th>合作模式</th></tr></thead>
+      <tbody>
+        <tr class="s-row"><td><strong>S级</strong></td><td>70万全资</td><td>200万全额/20-100万合资</td><td>超1亿曝光</td><td>快手制片+承制 / 按比例共创</td></tr>
+        <tr class="a-row"><td><strong>A级</strong></td><td>50万全资</td><td>合资投资</td><td>1000万-1亿</td><td>按比例投资共创</td></tr>
+        <tr class="b-row"><td><strong>B级</strong></td><td>无现金投资</td><td>分成合作</td><td>算法推荐</td><td>分成合作</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 class="reveal">淘宝分级扶持（2026年4月更新）</h3>
+  <div class="table-wrap reveal">
+    <table>
+      <thead><tr><th>类型</th><th>保底金额</th><th>分成模式</th><th>核心条件</th></tr></thead>
+      <tbody>
+        <tr class="s-row"><td><strong>独家S级（真人）</strong></td><td>最高50万</td><td>分成不设上限</td><td>播放量考核+独家首发</td></tr>
+        <tr class="s-row"><td><strong>独家S级（AI剧）</strong></td><td>最高50万</td><td>最高7元/千次播放</td><td>2D/3D漫剧/AI真人剧，书旗IP免费</td></tr>
+        <tr class="a-row"><td><strong>独家A/B级</strong></td><td>保底分级</td><td>阶梯分成</td><td>播放量考核</td></tr>
+        <tr class="b-row"><td><strong>非独家新剧</strong></td><td>5000-1万/部</td><td>最高15元/千次（60天）</td><td>新剧上线</td></tr>
+        <tr class="b-row"><td><strong>非独家热剧</strong></td><td>5000-5万/部</td><td>阶梯分成（60天）</td><td>已有数据验证</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 class="reveal">抖音系创新题材专项资金（2亿）使用细则 <span class="badge badge-new">2026年5月更新</span></h3>
+  <div class="table-wrap reveal">
+    <table>
+      <thead><tr><th>扶持类型</th><th>适用对象</th><th>扶持金额</th><th>核心条件</th></tr></thead>
+      <tbody>
+        <tr class="s-row"><td><strong>S级独家首发成片</strong></td><td>S级题材独家首发</td><td>50-400万启动资金</td><td>独家首发+S级题材评级</td></tr>
+        <tr class="s-row"><td><strong>宣发资源</strong></td><td>S级独家成片</td><td>最高50万宣发</td><td>配合平台宣发计划</td></tr>
+        <tr class="a-row"><td><strong>A级创新题材</strong></td><td>A级题材优质作品</td><td>千万级流量扶持</td><td>需主动申报+质量达标</td></tr>
+        <tr class="b-row"><td><strong>创新B级成片 <span class="badge badge-new">新增</span></strong></td><td>未上线创新B级成片</td><td>20-30万项目启动金</td><td>符合九大创新方向</td></tr>
+        <tr class="b-row"><td><strong>创新B级剧本 <span class="badge badge-new">新增</span></strong></td><td>未投产创新B级剧本</td><td>2万保底金</td><td>独立编剧/师生/机构均可</td></tr>
+        <tr><td><strong>续作激励</strong></td><td>系列化IP项目</td><td>最高20%续作分账激励</td><td>系列化开发，延长IP生命周期</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="highlight-banner reveal">
+    <h3>平台策略总结</h3>
+    <p><strong>制作方建议：</strong>用抖音系冲S级爆款（分成最高80%）+ 快手拿AI剧大额投资（S级200万）+ 优酷维持现金流（月结）+ 淘宝做电商转化。中小团队可重点利用<strong>抖音B级创新激励（20-30万启动金，门槛最低）</strong>和<strong>淘宝非独家保底（5000-5万/部）</strong>作为起步。</p>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- ===== Section 8: 广电总局新规 ===== -->
+<section id="gov">
+  <h2 class="section-title reveal">国家广电总局新规全景 <span class="badge badge-new">重点更新</span></h2>
+  <p class="section-subtitle reveal reveal-delay-1">2026年1月至7月，广电总局密集出台三项重大监管政策，从真人微短剧到AI微短剧，从部门规章到法律层级，监管体系全面升级。</p>
+
+  <h3 class="reveal">政策演进时间线</h3>
+  <div class="phase-timeline reveal">
+    <div class="phase-item">
+      <div class="phase-marker" style="background:#34c759;">1</div>
+      <div class="phase-content">
+        <h4>真人微短剧分类分层标准调整</h4>
+        <div class="phase-date">2026年1月1日实施</div>
+        <div class="table-wrap"><table>
+          <thead><tr><th>类型</th><th>2024旧标准</th><th>2026新标准</th><th>核心变化</th></tr></thead>
+          <tbody>
+            <tr class="s-row"><td><strong>重点微短剧</strong></td><td>100万+或特殊题材</td><td>300万+或特殊题材</td><td>门槛提至300万</td></tr>
+            <tr class="a-row"><td><strong>普通微短剧</strong></td><td>30万-100万</td><td>100万-300万</td><td>门槛提至100万</td></tr>
+            <tr class="b-row"><td><strong>其他微短剧</strong></td><td>不足30万</td><td>不足100万</td><td>上限提至100万</td></tr>
+          </tbody>
+        </table></div>
+        <p>制作主体须持《广播电视节目制作经营许可证》。重点剧省级初核→总局复核→发行许可证；普通剧省级审核→备案号；其他剧平台自审→平台备案号。</p>
+      </div>
+    </div>
+
+    <div class="phase-item">
+      <div class="phase-marker" style="background:#ff9500;">2</div>
+      <div class="phase-content">
+        <h4>AI微短剧分类分层标准 — 行业首份专属监管规范</h4>
+        <div class="phase-date">2026年6月26日发布，2026年7月1日正式实施</div>
+        <div class="table-wrap"><table>
+          <thead><tr><th>类型</th><th>投资门槛</th><th>题材条件</th><th>监管强度</th></tr></thead>
+          <tbody>
+            <tr class="s-row"><td><strong>重点AI微短剧</strong></td><td>≥80万（比真人低20万）</td><td>或涉及特殊题材</td><td>备案公示+发行许可证</td></tr>
+            <tr class="a-row"><td><strong>普通AI微短剧</strong></td><td>30万—80万</td><td>一般题材</td><td>省级审核+批准文件</td></tr>
+            <tr class="b-row"><td><strong>其他AI微短剧</strong></td><td>&lt;30万</td><td>一般题材</td><td>平台自审+编号标注</td></tr>
+          </tbody>
+        </table></div>
+        <div class="stat-row">
+          <div class="stat-card"><div class="stat-num">12.8万</div><div class="stat-label">2026年Q1上线微短剧（部）</div></div>
+          <div class="stat-card"><div class="stat-num">&gt;95%</div><div class="stat-label">AI短剧占比</div></div>
+          <div class="stat-card"><div class="stat-num">240亿</div><div class="stat-label">2026年市场规模（元）</div></div>
+          <div class="stat-card"><div class="stat-num">2.8亿</div><div class="stat-label">用户规模</div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="phase-item">
+      <div class="phase-marker" style="background:#af52de;">3</div>
+      <div class="phase-content">
+        <h4>《微短剧发展管理办法（征求意见稿）》— 法律层级升级</h4>
+        <div class="phase-date">2026年6月24日发布，2026年7月23日截止征求意见</div>
+        <p>全文八章五十三条，涵盖备案公示、审核许可、标准规范、播出要求、监督管理、法律责任、附则。这是微短剧行业首次以<strong>独立部门规章</strong>层级进行全面立法。</p>
+        <div class="highlight-banner" style="border-color:rgba(175,82,222,0.15);background:linear-gradient(135deg,rgba(175,82,222,0.05) 0%,rgba(175,82,222,0.01) 100%);">
+          <h3>核心条款解读</h3>
+          <p><strong>1. 法定三类分级（一类/二类/三类）：</strong>与现有分类标准大体衔接，但以法律层级固化。一类（投资大或特殊题材）需备案公示+发行许可证；二类（中等投资一般题材）需省级批准文件；三类（低投资一般题材）平台自审。</p>
+          <p><strong>2. AI生成标识（每集明显位置）：</strong>使用AI技术生成、制作的微短剧，须在每集明显位置添加提示标识。这是首次将AI标识义务写入法律层级文件。</p>
+          <p><strong>3. 无证不得播出：</strong>未取得发行许可证、批准文件或未标注节目编号的微短剧，不得播出和参加评奖评优。</p>
+          <p><strong>4. 禁止诱导沉迷算法：</strong>播出单位不得使用诱导用户沉迷、过度消费等的算法模型。</p>
+          <p><strong>5. 内容禁止清单（11项）：</strong>危害国家安全、歪曲民族历史、诋毁中华优秀传统文化、侵害未成年人合法权益等。</p>
+          <p><strong>6. 支持国际传播：</strong>鼓励优秀微短剧境内外同步播出，为境外主创人员参与创作提供便利。</p>
+          <p><strong>7. 法律责任：</strong>违规可处十万元以下罚款，以欺骗、贿赂等不正当手段取得许可的应予撤销。</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <h3 class="reveal">横琴粤澳合作区微短剧扶持（2026年6月） <span class="badge badge-new">区域利好</span></h3>
+  <div class="platform-card reveal">
+    <h4>《横琴粤澳深度合作区微短剧产业发展扶持办法》 — 2026年6月21日起施行</h4>
+    <dl>
+      <dt>剧本创作</dt><dd>每部最高补贴1万元，年度预算总额1000万元</dd>
+      <dt>取景拍摄</dt><dd>横琴取景最高5万/部，澳门取景最高6万/部，年度合计最高100万</dd>
+      <dt>AI技术补贴</dt><dd>研发端最高200万/年 + 使用端按付费成本50%补贴，最高100万/年</dd>
+      <dt>园区建设</dt><dd>拍摄园区改造最高补贴1000万，运营奖励最高400万</dd>
+      <dt>出海翻译</dt><dd>中译英/日/韩最高3万/语种，译葡/西上浮20%，年度最高50万</dd>
+      <dt>企业培育</dt><dd>首次完成一定数量上线作品，最高20万一次性奖励</dd>
+    </dl>
+  </div>
+
+  <div class="highlight-banner reveal">
+    <h3>政策趋势研判</h3>
+    <p>1. <strong>监管全面收紧：</strong>从部门通知→分类标准→独立部门规章，法律层级逐步提高，违规成本从下架→罚款→撤销许可逐步升级。</p>
+    <p>2. <strong>AI短剧从"野蛮生长"到"分类严管"：</strong>2026年Q1 AI短剧占95%但过审率仅30%，行业进入淘汰期。平台保真人卡AI已成明牌。</p>
+    <p>3. <strong>区域政策成为差异化优势：</strong>横琴的AI技术双重补贴（研发+使用）和出海翻译补贴为制作方提供了"政策洼地"，建议有条件的团队考虑横琴注册。</p>
+    <p>4. <strong>出海是确定性方向：</strong>《管理办法》明确支持国际传播，横琴政策配套翻译补贴。出海短剧面临的国内审核压力相对较小。</p>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- ===== Section 9: 战略建议 ===== -->
+<section id="strategy">
+  <h2 class="section-title reveal">战略建议：不同角色的应对方案</h2>
+  <p class="section-subtitle reveal reveal-delay-1">基于2026年6-7月最新政策环境，为制作方、演员、投资者提供更新后的决策建议。</p>
+
+  <div class="stage-card reveal">
+    <div class="stage-header">
+      <h4>对短剧制作方/承制公司</h4>
+      <div class="stage-subtitle">核心策略：S级题材+AI工具降本+多平台分发+横琴政策套利</div>
+    </div>
+    <div class="stage-body">
+      <ol>
+        <li><strong>选题优先S级：</strong>乡村振兴+非遗+现实主义，流量兜底+审核宽松双保险。这是目前最确定的赛道。</li>
+        <li><strong>A级为次选但需主动申报：</strong>年代创业+古风武侠，申报后可获千万级流量。悬疑推理为2026年新晋热门方向。</li>
+        <li><strong>B/C级仅做账号填充+练手：</strong>但2026年6月后B级剧本可获得2万保底金，新人可借此入局。</li>
+        <li><strong>创作公式锁定：</strong>普通主角+轻微缺陷+现实困境+正向奋斗+圆满结局。女性独立是审核必检项。</li>
+        <li><strong>AI制作降本但慎用：</strong>AI短剧过审率仅30%，建议"真人拍摄+AI辅助后期"的混合模式，避免纯AI生成。</li>
+        <li><strong>横琴政策套利：</strong>如条件允许，在横琴注册主体，享受AI技术双重补贴+取景奖励+出海翻译补贴。</li>
+        <li><strong>多平台分发：</strong>抖音冲爆款（分成80%）+ 快手拿AI剧投资（S级200万）+ 优酷维持现金流（月结）+ 淘宝做电商联动。</li>
+      </ol>
+    </div>
+  </div>
+
+  <div class="stage-card reveal">
+    <div class="stage-header">
+      <h4>对演员/艺人</h4>
+      <div class="stage-subtitle">核心策略：争取S级角色+喜剧线+多平台布局</div>
+    </div>
+    <div class="stage-body">
+      <ol>
+        <li><strong>S级题材角色优先争取：</strong>现实主义/乡村振兴题材角色，审核宽松+流量兜底=最稳定工作机会。</li>
+        <li><strong>避免接演C级题材：</strong>底层流量池+严苛审核=曝光极低+随时被下架的风险。C级项目很难为演员带来有效曝光。</li>
+        <li><strong>喜剧演员价值上升：</strong>新政鼓励正向内容，喜剧天然符合"正向奋斗+圆满结局"框架，且AI最难替代喜剧表演。</li>
+        <li><strong>警惕隐性红线：</strong>避免出演"刻意爽点碾压""强行身份反转"类角色，无申诉通道。这些角色即使表演出色也可能整部下架。</li>
+        <li><strong>AI威胁应对：</strong>2026年Q1 AI短剧占95%，真人演员项目减少。差异化策略：（1）喜剧/情感细腻类演技AI难以替代；（2）建立个人IP，从"演员"转型"内容创作者"；（3）主动学习AI工具，成为AI短剧的"表演指导"或"角色设计师"。</li>
+        <li><strong>多平台露出：</strong>不要只盯抖音，快手S级投资、优酷月结、淘宝电商联动都需要真人演员。</li>
+      </ol>
+    </div>
+  </div>
+
+  <div class="stage-card reveal">
+    <div class="stage-header">
+      <h4>对投资者/出品方</h4>
+      <div class="stage-subtitle">核心策略：S级优先+AI赛道审慎+出海布局+政策红利</div>
+    </div>
+    <div class="stage-body">
+      <ol>
+        <li><strong>投资S级题材ROI最安全：</strong>保底100万播放+审核宽松=风险最低的赛道。抖音2亿专项基金中S级独占50-400万启动金。</li>
+        <li><strong>AI赛道审慎入局：</strong>AI短剧过审率仅30%，红果过稿率7.5%，纯AI生成风险极高。优先投资"真人+AI辅助"的混合模式项目。</li>
+        <li><strong>2026年7月后重点关注合规：</strong>《管理办法》预计下半年正式出台，无证播出将面临罚款。投资前务必核查制作方是否具备许可证和备案能力。</li>
+        <li><strong>出海是确定性增量：</strong>《管理办法》明确支持国际传播，横琴政策配套翻译补贴。ReelShort/DramaBox等海外平台付费转化率高，ROI 1.5-30x。</li>
+        <li><strong>快手S级70万全资+1亿流量：</strong>适合成熟IP+知名演员的头部项目。快手AI剧S级200万投资力度为行业最高。</li>
+        <li><strong>横琴注册套利：</strong>AI研发补贴200万/年+使用补贴100万/年+园区建设补贴1000万。适合有技术研发能力的团队。</li>
+        <li><strong>考虑跨平台分发：</strong>同一项目抖音(S级题材+80%分成)+快手(头部投资)+淘宝(高分成)+海外(高转化)多端变现，最大化IP价值。</li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- ===== Section 10: 风险清单 ===== -->
+<section id="risk">
+  <h2 class="section-title reveal">风险清单与红线速查表</h2>
+  <p class="section-subtitle reveal reveal-delay-1">涵盖传统红线速查+2026年7月AI短剧新风险+平台政策变动风险，供制作团队在项目全周期中快速自查。</p>
+
+  <h3 class="reveal">绝对禁止题材速查（触碰即下架+账号处罚）</h3>
+  <div class="table-wrap reveal">
+    <table>
+      <thead><tr><th>类别</th><th>细化条目</th><th>违规后果</th></tr></thead>
+      <tbody>
+        <tr class="c-row"><td><strong>灵异邪祟</strong></td><td>冥婚/僵尸/鬼怪/法术/邪祟</td><td>下架+账号处罚</td></tr>
+        <tr class="c-row"><td><strong>极端复仇</strong></td><td>恶意作恶/以暴制暴/极端复仇</td><td>下架+账号处罚</td></tr>
+        <tr class="c-row"><td><strong>拜金神豪</strong></td><td>刻意炫富/私人飞机/一个亿/豪车豪宅</td><td>下架+账号处罚</td></tr>
+        <tr class="c-row"><td><strong>霸总虐恋</strong></td><td>强制恋爱/情感PUA/霸总虐恋模式</td><td>下架+账号处罚</td></tr>
+        <tr class="c-row"><td><strong>萌宝工具化</strong></td><td>萌宝成人化/萌宝作为工具推动剧情</td><td>下架+账号处罚</td></tr>
+        <tr class="c-row"><td><strong>现代修真</strong></td><td>修仙/修真/鬼神法术等超自然内容</td><td>下架+账号处罚</td></tr>
+        <tr class="c-row"><td><strong>历史虚无</strong></td><td>歪曲历史/篡改史实/历史虚无主义</td><td>下架+账号处罚</td></tr>
+        <tr class="c-row"><td><strong>低俗擦边</strong></td><td>性暗示/暴露着装/低俗擦边</td><td>下架+账号处罚</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 class="reveal">隐性零容忍红线速查（无申诉通道）</h3>
+  <div class="table-wrap reveal">
+    <table>
+      <thead><tr><th>红线</th><th>具体含义</th><th>特别警示</th></tr></thead>
+      <tbody>
+        <tr class="b-row"><td><strong>刻意爽点碾压</strong></td><td>利用身份差距制造爽感的叙事模式</td><td>封杀传统网文爽剧核心模式</td></tr>
+        <tr class="b-row"><td><strong>强行身份反转</strong></td><td>突然揭示隐藏身份/财富的打脸模式</td><td>最常见的无意踩线</td></tr>
+        <tr class="b-row"><td><strong>刻意情绪操控</strong></td><td>为制造情绪波动而刻意设计的虐心情节</td><td>情感类短剧最高频雷区</td></tr>
+        <tr class="b-row"><td><strong>未成年人成人剧情</strong></td><td>未成年人出演恋爱/暴力/成人情境</td><td>触碰即封禁</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 class="reveal">台词画面禁忌速查</h3>
+  <div class="table-wrap reveal">
+    <table>
+      <thead><tr><th>禁忌类型</th><th>具体禁用内容</th></tr></thead>
+      <tbody>
+        <tr><td><strong>炫富表述</strong></td><td>"一个亿""私人飞机"等大额炫富表述</td></tr>
+        <tr><td><strong>奢侈画面</strong></td><td>奢侈品、豪车豪宅镜头</td></tr>
+        <tr><td><strong>不良习惯</strong></td><td>烟酒、赌博、纹身、夸张染发、怪异妆容</td></tr>
+        <tr><td><strong>脏话/金钱至上</strong></td><td>脏话、金钱至上话术</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 class="reveal">创作硬性规范速查</h3>
+  <div class="table-wrap reveal">
+    <table>
+      <thead><tr><th>维度</th><th>必须遵守</th><th>严格禁止</th></tr></thead>
+      <tbody>
+        <tr><td><strong>主角设定</strong></td><td>普通善良人+小缺点+自我成长脱困</td><td>完美人设/无敌金手指/隐藏顶配身世</td></tr>
+        <tr><td><strong>女性角色</strong></td><td>独立自主/有事业追求</td><td>依附男性/为爱放弃事业</td></tr>
+        <tr><td><strong>反派角色</strong></td><td>需设置悔过转变情节</td><td>彻底邪恶/无转变</td></tr>
+        <tr><td><strong>剧情结构</strong></td><td>线性成长叙事/由弱变强</td><td>强行反转打脸/以暴制暴</td></tr>
+        <tr><td><strong>矛盾解决</strong></td><td>沟通/法律渠道</td><td>暴力/私下报复</td></tr>
+        <tr><td><strong>结局要求</strong></td><td>正向圆满</td><td>悲剧结局/开放式结局/烂尾</td></tr>
+        <tr><td><strong>AI生成标识 <span class="badge badge-new">新增</span></strong></td><td>每集明显位置标注AI生成标识</td><td>隐瞒AI制作/模仿特定真人形象变现</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 class="reveal">2026年7月新增风险清单 <span class="badge badge-new">重点</span></h3>
+  <div class="table-wrap reveal">
+    <table>
+      <thead><tr><th>风险项</th><th>风险描述</th><th>应对措施</th></tr></thead>
+      <tbody>
+        <tr><td><strong>AI微短剧分类监管</strong></td><td>≥80万项目需备案公示+发行许可证，未取得不得播出</td><td>提前规划投资规模，预算<80万可规避重点监管</td></tr>
+        <tr><td><strong>AI标识义务</strong></td><td>每集明显位置须添加AI生成标识，违规可处罚</td><td>在片头/片尾统一添加，建立合规SOP</td></tr>
+        <tr><td><strong>特殊题材备案</strong></td><td>涉及9类特殊题材须提前备案公示</td><td>剧本阶段自查，涉敏感题材需前置备案</td></tr>
+        <tr><td><strong>AI过审率极低</strong></td><td>新剧过审率30%，红果过稿率7.5%，累计下架7万部</td><td>采用"真人+AI混合"模式，避免纯AI生成</td></tr>
+        <tr><td><strong>平台保底取消</strong></td><td>部分平台已取消中小团队的保底机制</td><td>多平台布局，降低单一平台依赖</td></tr>
+        <tr><td><strong>《管理办法》立法</strong></td><td>预计2026年下半年正式出台，罚款+撤销许可</td><td>提前准备许可证+备案能力，保持政策关注</td></tr>
+        <tr><td><strong>AI版权侵权</strong></td><td>AI换脸、洗稿难以追溯，爆款更易被版权方关注</td><td>使用原创/授权素材，建立版权审核SOP</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="highlight-banner reveal">
+    <h3>风险自查清单（项目启动前必查）</h3>
+    <p>✅ 题材是否属于S/A/B/C哪一级？→ 确定审核宽松程度和流量天花板<br>
+    ✅ 是否有触碰绝对禁止8类的元素？→ 有则立即修改，无申诉机会<br>
+    ✅ 是否涉及"刻意爽点碾压"等4条隐性红线？→ 叙事结构层面检查<br>
+    ✅ 女性角色是否独立自主？→ 审核必检项<br>
+    ✅ 结局是否正向圆满？→ 否则直接下架<br>
+    ✅ 是否使用AI生成？→ 每集需添加标识<br>
+    ✅ 投资额是否≥80万？→ 如是，需备案公示+发行许可证<br>
+    ✅ 是否涉及9类特殊题材？→ 如是，需前置备案<br>
+    ✅ 是否具备《广播电视节目制作经营许可证》？→ 无证不得制作重点/普通微短剧</p>
+  </div>
+</section>
+
+<!-- ===== Footer ===== -->
+<footer>
+  <div class="footer-brand">鸿利<span>AI成像</span></div>
+  <p>本报告基于以下公开数据整理分析：抖音系平台2026年5月新政原文及6月创新题材奖升级公告、快手磁力新剧计划2026年4月版、优酷月热力值阶梯激励2026年4月版、淘宝分级保底+高分成政策2026年4月版、国家广电总局《管理提示（AI微短剧分类分层标准）》2026年6月26日、《微短剧发展管理办法（征求意见稿）》2026年6月24日、横琴粤澳深度合作区微短剧产业发展扶持办法2026年6月。</p>
+  <p>市场数据为估算值，不构成投资建议。各工具与平台的实际政策可能随时调整，请以官方最新公告为准。</p>
+  <p class="copyright">© 2026 鸿利AI成像 · Hongli AI Imaging. 保留所有权利。</p>
+  <p style="margin-top:16px; font-size:12px; color:var(--apple-text-3);">版本：v2 · 2026年7月6日 · 鸿利AI成像出品</p>
+</footer>
+
+<script>
+/* ===== Navigation Scroll Spy + Light/Dark toggle ===== */
+(function() {
+  const nav = document.getElementById('mainNav');
+  const navLinks = document.querySelectorAll('nav a[href^="#"]');
+  const sections = [];
+  navLinks.forEach(link => {
+    const id = link.getAttribute('href').slice(1);
+    const el = document.getElementById(id);
+    if (el) sections.push({ el, link });
+  });
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        navLinks.forEach(a => a.classList.remove('nav-active'));
+        const id = entry.target.id;
+        navLinks.forEach(a => {
+          if (a.getAttribute('href') === '#' + id) a.classList.add('nav-active');
+        });
+      }
+    });
+  }, { rootMargin: '-20% 0px -60% 0px', threshold: 0 });
+  sections.forEach(s => observer.observe(s.el));
+  navLinks.forEach(a => {
+    a.addEventListener('click', () => {
+      navLinks.forEach(x => x.classList.remove('nav-active'));
+      a.classList.add('nav-active');
+    });
+  });
+  window.addEventListener('scroll', () => {
+    const hero = document.querySelector('.hero');
+    const heroBottom = hero ? hero.offsetHeight - 60 : 400;
+    const isLight = window.scrollY > heroBottom;
+    nav.classList.toggle('light', isLight);
+  }, { passive: true });
+})();
+
+/* ===== Apple-style Scroll Reveal ===== */
+(function() {
+  const reveals = document.querySelectorAll('.reveal');
+  const ro = new IntersectionObserver((entries, obs) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+        obs.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+  reveals.forEach(el => ro.observe(el));
+})();
+
+/* ===== Hero Star Particles ===== */
+(function() {
+  const container = document.getElementById('heroStars');
+  if (!container) return;
+  for (let i = 0; i < 60; i++) {
+    const star = document.createElement('div');
+    star.className = 'hero-star';
+    star.style.left = Math.random() * 100 + '%';
+    star.style.top = Math.random() * 100 + '%';
+    star.style.animationDelay = Math.random() * 5 + 's';
+    star.style.animationDuration = (4 + Math.random() * 4) + 's';
+    star.style.opacity = 0.3 + Math.random() * 0.5;
+    const size = 1 + Math.random() * 2.5;
+    star.style.width = size + 'px';
+    star.style.height = size + 'px';
+    container.appendChild(star);
+  }
+})();
+
+/* ===== Hero Title & Subtitle Animation ===== */
+(function() {
+  const titleEl = document.getElementById('heroTitle');
+  const subEl = document.getElementById('heroSub');
+  const titleText = '抖音系新政深度分析报告';
+  const concepts = ['四级分级体系', '三层内容红线', 'AI短剧冲击', '广电总局7月新规', '四大平台全景对比', '为从业者提供可落地的决策依据'];
+
+  titleEl.innerHTML = titleText.split('').map((ch, i) =>
+    '<span class="glow-letter" style="animation-delay:' + (0.8 + i * 0.1) + 's">' + ch + '</span>'
+  ).join('');
+
+  const totalTitleDelay = 0.8 + titleText.length * 0.1 + 0.4;
+  let conceptTimer = null;
+
+  function showConcepts() {
+    let idx = 0;
+    function next() {
+      if (idx >= concepts.length) {
+        const cur = subEl.querySelector('.cursor');
+        if (cur) cur.style.display = 'none';
+        return;
+      }
+      const span = document.createElement('span');
+      span.className = 'concept';
+      span.textContent = (idx > 0 ? '  ' : '') + concepts[idx];
+      if (idx === 0 || idx === 3) span.classList.add('amber');
+      subEl.appendChild(span);
+      requestAnimationFrame(() => {
+        requestAnimationFrame(() => span.classList.add('show'));
+      });
+      idx++;
+      conceptTimer = setTimeout(next, 650);
+    }
+    const cursor = document.createElement('span');
+    cursor.className = 'cursor show';
+    subEl.appendChild(cursor);
+    next();
+  }
+
+  setTimeout(showConcepts, totalTitleDelay * 1000);
+})();
+</script>
+
+</body>
+</html>

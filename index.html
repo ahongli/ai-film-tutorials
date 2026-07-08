@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>鸿利AI成像 — AI影视教程</title>
+<style>
+  :root {
+    --hero-bg: #0a0604;
+    --hero-amber: #c8943e;
+    --hero-amber-bright: #e8b755;
+    --hero-text: #f5ede0;
+    --hero-text-dim: rgba(245,237,224,0.5);
+    --apple-bg: #fbfbfd;
+    --apple-card: #ffffff;
+    --apple-text: #1d1d1f;
+    --apple-text-2: #86868b;
+    --apple-text-3: #aeaeb2;
+    --apple-accent: #0071e3;
+    --apple-border: #d2d2d7;
+    --apple-border-light: #f0f0f2;
+    --apple-section-bg: #f5f5f7;
+    --radius: 18px;
+    --radius-sm: 12px;
+    --max-width: 980px;
+  }
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; -webkit-font-smoothing: antialiased; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Helvetica Neue", "PingFang SC", "Noto Sans SC", sans-serif;
+    background: var(--apple-bg); color: var(--apple-text); line-height: 1.6; font-size: 17px; letter-spacing: -0.01em;
+  }
+
+  /* Navigation */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; height: 48px; z-index: 100;
+    background: rgba(10,6,4,0.88); backdrop-filter: saturate(180%) blur(20px);
+    -webkit-backdrop-filter: saturate(180%) blur(20px);
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+    display: flex; align-items: center; justify-content: center; padding: 0 22px;
+  }
+  nav .nav-inner {
+    max-width: var(--max-width); width: 100%; display: flex; align-items: center; justify-content: space-between;
+  }
+  nav .brand { font-weight: 600; font-size: 15px; color: var(--hero-text); }
+  nav .brand span { color: var(--hero-amber-bright); }
+  nav .nav-links { display: flex; gap: 24px; list-style: none; }
+  nav .nav-links a {
+    color: rgba(245,237,224,0.5); text-decoration: none; font-size: 12px; font-weight: 400;
+    transition: color 0.25s;
+  }
+  nav .nav-links a:hover { color: var(--hero-text); }
+
+  /* Hero */
+  .hero {
+    min-height: 100vh; display: flex; align-items: center; justify-content: center;
+    background: var(--hero-bg); text-align: center; padding: 120px 22px 100px;
+    position: relative; overflow: hidden;
+  }
+  .hero::before {
+    content: ''; position: absolute; top: -50%; left: -50%; width: 200%; height: 200%;
+    background: radial-gradient(ellipse at center, rgba(200,148,62,0.06) 0%, transparent 60%);
+    animation: heroGlow 8s ease-in-out infinite;
+  }
+  @keyframes heroGlow {
+    0%, 100% { transform: scale(1); opacity: 0.6; }
+    50% { transform: scale(1.15); opacity: 1; }
+  }
+  @keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(40px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .hero-content { position: relative; z-index: 2; max-width: 780px; }
+  .hero-badge {
+    display: inline-block; font-size: 15px; font-weight: 500; color: var(--hero-amber-bright);
+    background: rgba(200,148,62,0.1); border: 1px solid rgba(200,148,62,0.25);
+    padding: 10px 28px; border-radius: 980px; margin-bottom: 40px; letter-spacing: 0.08em;
+    animation: fadeInUp 1s 0.2s cubic-bezier(0.16,1,0.3,1) forwards; opacity: 0;
+  }
+  .hero h1 {
+    font-size: clamp(34px, 6vw, 64px); font-weight: 600; letter-spacing: -0.03em;
+    line-height: 1.1; margin-bottom: 24px; color: var(--hero-text);
+    animation: fadeInUp 1s 0.5s cubic-bezier(0.16,1,0.3,1) forwards; opacity: 0;
+  }
+  .hero h1 .amber { color: var(--hero-amber-bright); }
+  .hero-sub {
+    font-size: clamp(18px, 2.5vw, 26px); color: var(--hero-text-dim); line-height: 1.5;
+    margin-bottom: 56px; max-width: 600px; margin-left: auto; margin-right: auto;
+    animation: fadeInUp 1s 0.8s cubic-bezier(0.16,1,0.3,1) forwards; opacity: 0;
+  }
+  .hero-arrow {
+    position: absolute; bottom: 40px; left: 50%; transform: translateX(-50%);
+    animation: fadeInUp 1s 1.4s cubic-bezier(0.16,1,0.3,1) forwards, arrowBounce 2s 2.5s ease-in-out infinite;
+    opacity: 0; color: var(--hero-text-dim);
+  }
+  .hero-arrow svg { width: 24px; height: 24px; }
+  @keyframes arrowBounce {
+    0%, 100% { transform: translateX(-50%) translateY(0); }
+    50% { transform: translateX(-50%) translateY(8px); }
+  }
+
+  /* Section */
+  .section {
+    padding: 100px 22px; max-width: var(--max-width); margin: 0 auto;
+  }
+  .section-label {
+    font-size: 13px; font-weight: 600; letter-spacing: 0.12em; color: var(--apple-accent);
+    text-transform: uppercase; margin-bottom: 16px;
+  }
+  .section h2 {
+    font-size: clamp(28px, 5vw, 48px); font-weight: 600; letter-spacing: -0.02em;
+    line-height: 1.15; margin-bottom: 20px;
+  }
+  .section-desc {
+    font-size: 19px; color: var(--apple-text-2); margin-bottom: 56px; max-width: 600px;
+  }
+
+  /* Cards */
+  .cards { display: flex; flex-direction: column; gap: 24px; }
+  .card {
+    background: var(--apple-card); border-radius: var(--radius);
+    border: 1px solid var(--apple-border-light); padding: 40px;
+    text-decoration: none; color: var(--apple-text);
+    transition: transform 0.3s cubic-bezier(0.16,1,0.3,1), box-shadow 0.3s cubic-bezier(0.16,1,0.3,1);
+    display: block; position: relative; overflow: hidden;
+  }
+  .card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 20px 60px rgba(0,0,0,0.08), 0 4px 16px rgba(0,0,0,0.04);
+  }
+  .card::after {
+    content: ''; position: absolute; top: 0; left: 0; width: 4px; height: 100%;
+    background: var(--apple-accent); opacity: 0; transition: opacity 0.3s;
+    border-radius: 4px 0 0 4px;
+  }
+  .card:hover::after { opacity: 1; }
+  .card-number {
+    font-size: 12px; font-weight: 600; color: var(--apple-text-3); letter-spacing: 0.08em;
+    margin-bottom: 12px;
+  }
+  .card h3 {
+    font-size: 22px; font-weight: 600; margin-bottom: 8px; letter-spacing: -0.01em;
+  }
+  .card p { font-size: 15px; color: var(--apple-text-2); line-height: 1.6; }
+  .card-tag {
+    display: inline-block; font-size: 11px; font-weight: 500; color: var(--hero-amber-bright);
+    background: rgba(200,148,62,0.08); padding: 4px 12px; border-radius: 980px;
+    margin-top: 16px; letter-spacing: 0.04em;
+  }
+  .card-arrow {
+    position: absolute; right: 40px; top: 50%; transform: translateY(-50%);
+    color: var(--apple-text-3); transition: transform 0.3s, color 0.3s; font-size: 20px;
+  }
+  .card:hover .card-arrow { transform: translateY(-50%) translateX(4px); color: var(--apple-accent); }
+  @media (max-width: 640px) {
+    .card { padding: 28px 22px; }
+    .card-arrow { display: none; }
+    .card h3 { font-size: 18px; }
+  }
+
+  /* Footer */
+  footer {
+    background: var(--apple-section-bg); padding: 40px 22px; text-align: center;
+    border-top: 1px solid var(--apple-border-light);
+  }
+  footer p { font-size: 13px; color: var(--apple-text-3); }
+  footer p strong { color: var(--apple-text-2); }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-inner">
+    <div class="brand">鸿利<span>AI成像</span></div>
+    <ul class="nav-links">
+      <li><a href="#tutorials">教程</a></li>
+      <li><a href="douyin-policy-report.html">抖音新政</a></li>
+      <li><a href="ai-film-tools-guide.html">工具指南</a></li>
+      <li><a href="ai-film-full-guide.html">全维度</a></li>
+    </ul>
+  </div>
+</nav>
+
+<section class="hero">
+  <div class="hero-content">
+    <div class="hero-badge">HONGLI AI IMAGING</div>
+    <h1>AI<span class="amber">影视</span>教程</h1>
+    <p class="hero-sub">系统性梳理AI影视行业全貌，从政策分析到工具指南，一站式掌握AI电影制作核心知识。</p>
+  </div>
+  <div class="hero-arrow">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+      <path d="M12 5v14M5 12l7 7 7-7"/>
+    </svg>
+  </div>
+</section>
+
+<section class="section" id="tutorials">
+  <div class="section-label">教程目录</div>
+  <h2>精选AI影视报告</h2>
+  <p class="section-desc">基于最新行业动态与工具实测，为你呈现AI影视领域的深度分析。</p>
+
+  <div class="cards">
+    <a class="card" href="douyin-policy-report.html">
+      <div class="card-number">01</div>
+      <h3>抖音系新政深度分析报告（2026年7月更新版）</h3>
+      <p>深度解析抖音系平台剧本成片新政，透彻分析政策对AI影视行业的影响与机遇。</p>
+      <span class="card-tag">政策分析</span>
+      <span class="card-arrow">→</span>
+    </a>
+
+    <a class="card" href="ai-film-tools-guide.html">
+      <div class="card-number">02</div>
+      <h3>AI电影制作工具专业指南 — 可灵3.0 / 即梦 / MiniMax</h3>
+      <p>全面对比主流AI电影制作工具，从可灵3.0到即梦再到MiniMax，手把手选型指南。</p>
+      <span class="card-tag">工具实测</span>
+      <span class="card-arrow">→</span>
+    </a>
+
+    <a class="card" href="ai-film-full-guide.html">
+      <div class="card-number">03</div>
+      <h3>AI影视全维度梳理（2026评估版）</h3>
+      <p>覆盖AI影视全产业链的系统性梳理，从技术底层到商业应用的完整知识地图。</p>
+      <span class="card-tag">行业全景</span>
+      <span class="card-arrow">→</span>
+    </a>
+  </div>
+</section>
+
+<footer>
+  <p><strong>鸿利AI成像</strong> &copy; 2026 · 让AI赋能影视创作</p>
+</footer>
+
+</body>
+</html>
